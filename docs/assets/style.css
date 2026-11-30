@@ -115,3 +115,16 @@ td{color:var(--text)}
 @media(prefers-reduced-motion:reduce){
  .hero-visual .device,.hero-visual::before,.hero-visual::after{animation:none!important}
 }
+
+/* Documentation layout and visibility fixes */
+.navlinks{align-items:center;gap:16px}.navlinks a[aria-current="page"]{color:var(--cyan);font-weight:750}
+.guide-hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:24px;padding:38px;margin:38px 0 28px;background:radial-gradient(ellipse at 90% 15%,color-mix(in srgb,var(--blue) 20%,transparent),transparent 42%),linear-gradient(135deg,var(--panel),var(--panel2))}
+.guide-hero:after{content:"OC / DOCS";position:absolute;right:30px;bottom:10px;font-size:clamp(38px,8vw,90px);font-weight:900;letter-spacing:-.07em;color:color-mix(in srgb,var(--text) 5%,transparent);pointer-events:none}
+.guide-layout{align-items:start;gap:28px}.toc{position:sticky;top:18px;max-height:calc(100vh - 36px);overflow:auto;padding:20px;border:1px solid var(--line);border-radius:16px}.toc a{display:block;padding:7px 9px;border-radius:8px;transition:background .2s,color .2s}.toc a:hover{background:var(--panel2);color:var(--cyan)}
+.article{min-width:0}.article section{padding:26px;margin:0 0 18px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,color-mix(in srgb,var(--panel) 92%,transparent),color-mix(in srgb,var(--panel2) 96%,transparent));scroll-margin-top:22px}.article section h2{font-size:clamp(21px,3vw,28px);margin:6px 0 16px}.article section h3{margin-top:22px}
+.article ol{counter-reset:guide-step;list-style:none;padding:0;display:grid;gap:10px}.article ol li{counter-increment:guide-step;position:relative;padding:13px 15px 13px 52px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.article ol li:before{content:counter(guide-step,decimal-leading-zero);position:absolute;left:14px;top:13px;color:var(--cyan);font-weight:850;font-size:12px}
+.article pre{border:1px solid var(--line);border-radius:12px;padding:18px;overflow:auto}.article details{padding:14px 16px;margin:9px 0;border:1px solid var(--line);border-radius:12px}.article summary{cursor:pointer;color:var(--heading);font-weight:700}
+.faq-promo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}.faq-promo-card{display:grid;gap:8px;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);transition:transform .25s,border-color .25s}.faq-promo-card:hover{transform:translateY(-3px);border-color:var(--cyan)}.faq-promo-card>span{font-size:24px;color:var(--cyan)}.faq-promo-card small{color:var(--muted);line-height:1.5}
+.release-card{opacity:1!important;transform:none!important}
+@media(max-width:900px){.nav{height:auto;min-height:72px;padding:14px 0;align-items:flex-start}.navlinks{justify-content:flex-end;gap:10px 14px}.guide-layout{grid-template-columns:1fr}.toc{position:static;max-height:none}.faq-promo-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.guide-hero{padding:24px}.article section{padding:18px}.navlinks{font-size:12px}}
