@@ -1,4 +1,4 @@
-<div align="center">
+<img width="2730" height="296" alt="image" src="https://github.com/user-attachments/assets/b088a2bb-18f3-4f01-806c-8dbc93222f98" /><div align="center">
   <img src="./机型效果图/hackintosh-cn.png#gh-light-mode-only" width="180" alt="Hackintosh Logo">
   <img src="./机型效果图/hackintosh-cndark.png#gh-dark-mode-only" width="180" alt="Hackintosh Logo">
   <h1>让 Windows 笔记本完美运行 macOS</h1>
@@ -134,19 +134,24 @@ graph TD
    # 使用 SSDTTime 提取必要文件
    SSDTTime 提取 → FACP.aml → 重命名为 SSDT-FACP.aml
    ```
-
 3. **替换配置文件**  
    将生成的SSDT文件放入 `EFI/OC/ACPI` 目录
 
-4. **启动安装**  
+4. **提取本机 EDID**  
+   ```bash
+   # 使用 工具 提取笔记本显示器EDID
+   EDID 提取 → 打开config → 找到DP-PciRoot(0x0)/Pci(0x2,0x0) → 修改AAPL00,override-no-connect的EDID数值为自己的EDID
+   ```   
+
+5. **启动安装**  
    - 从U盘启动进入 OpenCore
    - 选择 "Install macOS XXX"
    - 按照屏幕提示完成安装
 
-5. **迁移 EFI**  
+6. **迁移 EFI**  
    安装完成后，使用 [MountEFI](https://github.com/corpnewt/MountEFI) 工具将EFI迁移到系统分区
 
-6. **SMBIOS 配置**  
+7. **SMBIOS 配置**  
    ```bash
    1. 使用 OCAuxiliaryTools 编辑 config.plist
    2. 设置机型为 MacBookPro16,2
