@@ -1,284 +1,277 @@
 <div align="center">
 
-  <img src="./机型效果图/hackintosh-cn.png#gh-light-mode-only" width="260" alt="Hackintosh 项目 Logo">
-  <img src="./机型效果图/hackintosh-cndark.png#gh-dark-mode-only" width="260" alt="Hackintosh 项目 Logo">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./机型效果图/hackintosh-cndark.png">
+    <img src="./机型效果图/hackintosh-cn.png" width="180" alt="ASUS VivoBook Hackintosh">
+  </picture>
 
-  <h1>🌷 ASUS VivoBook · Hackintosh 小屋</h1>
-  <h3>☁️ FL8700JP / X509JP · Ice Lake · OpenCore</h3>
-
-  <p><em>把熟悉的 VivoBook，打造成一台可爱的 macOS 小电脑 ♡</em></p>
+  <h1>ASUS VivoBook · Hackintosh</h1>
+  <h3>FL8700JP / X509JP · Intel Ice Lake Platform</h3>
+  <p><strong>让这台 VivoBook，拥有 macOS 的体验。</strong></p>
+  <p>为 ASUS VivoBook FL8700JP / X509JP 定制的 OpenCore EFI 与安装参考</p>
 
   <p>
-    <a href="./README.md">简体中文</a>　✿　
-    <a href="./README_繁體中文.md">繁體中文</a>　✿　
+    <a href="./README.md">简体中文</a>　·　
+    <a href="./README_繁體中文.md">繁體中文</a>　·　
     <a href="./README_en.md">English</a>
   </p>
 
   <p>
-    <img src="https://img.shields.io/badge/OpenCore-1.0.5-b9a5e8?style=for-the-badge&logo=apple&logoColor=white" alt="OpenCore">
-    <img src="https://img.shields.io/badge/macOS-Tahoe%2026-f4a7c5?style=for-the-badge&logo=apple&logoColor=white" alt="macOS Tahoe">
-    <img src="https://img.shields.io/badge/Release-v2.6.1-a8c9b8?style=for-the-badge" alt="Release">
-    <img src="https://img.shields.io/badge/License-MIT-f6d58b?style=for-the-badge" alt="MIT License">
+    <a href="https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases"><img src="https://img.shields.io/badge/下载最新EFI-v2.6.1-2563eb?style=for-the-badge&logo=github&logoColor=white" alt="Download EFI"></a>
+    <img src="https://img.shields.io/badge/OpenCore-1.0.5-64748b?style=for-the-badge&logo=apple&logoColor=white" alt="OpenCore">
+    <img src="https://img.shields.io/badge/macOS-Tahoe%2026-64748b?style=for-the-badge&logo=apple&logoColor=white" alt="macOS Tahoe">
+    <img src="https://img.shields.io/badge/License-MIT-64748b?style=for-the-badge" alt="MIT License">
   </p>
-
   <p>
-    <a href="https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases">
-      <img src="https://img.shields.io/badge/🎀_获取_EFI-点我下载-f2a6c7?style=for-the-badge" alt="下载 EFI">
-    </a>
-    <a href="https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/issues">
-      <img src="https://img.shields.io/badge/💌_问题反馈-欢迎交流-b9a5e8?style=for-the-badge" alt="问题反馈">
-    </a>
+    <a href="https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/stargazers">⭐ Star</a>　·　
+    <a href="https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/issues">🐛 Issues</a>　·　
+    <a href="https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases">📦 Releases</a>
   </p>
-</div>
-
-<div align="center">
-
-> 🐰 **欢迎来到这台 VivoBook 的 macOS 改造记录！**  
-> 这里收集了 EFI、硬件适配情况、安装步骤和使用小贴士。  
-> 慢慢看，不着急，祝你一次点亮 ✨
-
 </div>
 
 ---
 
-## 🍬 小屋目录
+<div align="center">
+  <h2>PROJECT OVERVIEW</h2>
+  <p>一份为特定机型持续整理的 Hackintosh 配置、EFI 文件与安装记录</p>
+</div>
 
 <table>
-<tr>
-<td width="33%" align="center">🌸 <a href="#-认识这台小电脑">认识小电脑</a></td>
-<td width="33%" align="center">🎀 <a href="#-efi-下载小站">EFI 下载</a></td>
-<td width="33%" align="center">🧸 <a href="#-硬件适配清单">硬件清单</a></td>
-</tr>
-<tr>
-<td align="center">🍓 <a href="#-macos-版本对照">系统版本</a></td>
-<td align="center">🪄 <a href="#-安装教程一步一步来">安装教程</a></td>
-<td align="center">💬 <a href="#-常见问题小问答">常见问题</a></td>
-</tr>
-<tr>
-<td align="center">📂 <a href="#-efi-文件夹说明">EFI 结构</a></td>
-<td align="center">📝 <a href="#-版本更新记录">更新记录</a></td>
-<td align="center">💗 <a href="#-反馈与感谢">反馈致谢</a></td>
-</tr>
+  <tr>
+    <td align="center" width="25%"><strong>DEVICE</strong><br>ASUS VivoBook<br>FL8700JP / X509JP</td>
+    <td align="center" width="25%"><strong>PROCESSOR</strong><br>Intel Core<br>i7-1065G7</td>
+    <td align="center" width="25%"><strong>GRAPHICS</strong><br>Intel Iris Plus<br>G7</td>
+    <td align="center" width="25%"><strong>BOOTLOADER</strong><br>OpenCore<br>1.0.5</td>
+  </tr>
+</table>
+
+## 目录
+
+<table>
+  <tr>
+    <td width="50%">
+      <strong>01 · 项目介绍</strong><br>
+      <a href="#项目介绍">项目目标 / 设备信息 / 展示</a><br><br>
+      <strong>02 · EFI 下载</strong><br>
+      <a href="#efi-下载">各 macOS 版本对应下载包</a><br><br>
+      <strong>03 · 硬件状态</strong><br>
+      <a href="#硬件兼容与功能状态">硬件兼容 / 已知限制</a>
+    </td>
+    <td width="50%">
+      <strong>04 · 安装说明</strong><br>
+      <a href="#安装指南">准备工作 / 安装流程</a><br><br>
+      <strong>05 · 配置参考</strong><br>
+      <a href="#efi-目录结构">EFI 结构 / 常用组件</a><br><br>
+      <strong>06 · 支持与反馈</strong><br>
+      <a href="#常见问题">FAQ / Issues / 致谢</a>
+    </td>
+  </tr>
 </table>
 
 ---
 
-## 🌸 认识这台小电脑
+## 项目介绍
 
-这是一份为 **ASUS VivoBook FL8700JP / X509JP** 准备的 OpenCore EFI 项目，主要围绕 Intel Ice Lake 平台进行适配，记录如何在这台笔记本上安装和使用 macOS。
+本项目用于记录和分享 ASUS VivoBook FL8700JP / X509JP 在 Intel Ice Lake 平台上运行 macOS 的相关配置。仓库包含 EFI 文件、版本下载以及安装和调试参考，方便同机型用户查找资料。
 
 <table>
-<tr>
-<td align="center" width="50%" bgcolor="#fff3f8">
+  <tr>
+    <td width="50%">
+      <strong>项目定位</strong><br>
+      面向 FL8700JP / X509JP 的定制 EFI，不是适用于所有华硕笔记本的通用 EFI。
+    </td>
+    <td width="50%">
+      <strong>使用建议</strong><br>
+      下载前确认 CPU、核显、无线网卡、屏幕面板等硬件与项目目标设备接近。
+    </td>
+  </tr>
+</table>
 
-### 💻 主人公资料
+### 设备基本信息
 
-| 项目 | 信息 |
-|:---|:---|
+| 项目 | 规格 |
+|:--|:--|
 | 笔记本 | ASUS VivoBook FL8700JP / X509JP |
-| 处理器 | Intel Core i7-1065G7 |
+| CPU | Intel Core i7-1065G7（Ice Lake） |
 | 核显 | Intel Iris Plus Graphics G7 |
 | 独显 | NVIDIA GeForce MX330 |
-| 声卡 | Realtek ALC256 |
+| 音频 | Realtek ALC256 |
 | 无线网卡 | Intel Wireless-AC 9461 |
 | 触控板 | ELAN1200 |
-
-</td>
-<td align="center" width="50%" bgcolor="#f4f0ff">
-
-### ✨ 项目小档案
-
-| 项目 | 信息 |
-|:---|:---|
 | 引导程序 | OpenCore |
-| 当前 Release | v2.6.1 |
-| OpenCore | 1.0.5 |
-| 最新系统包 | macOS Tahoe 26 |
-| 项目作者 | [bilijp153](https://github.com/bilijp153) |
-| 项目许可 | MIT |
+| 最新发布 | v2.6.1 |
 
-</td>
-</tr>
-</table>
-
-> 🐣 **温馨提醒：** 本 EFI 主要面向上述指定机型。同系列笔记本也可能因为屏幕、BIOS、无线网卡或其他硬件批次不同而存在差异，请先核对自己的配置，不要直接盲目套用。
-
-## 🎀 EFI 下载小站
+### 系统效果展示
 
 <div align="center">
-
-### 🧁 选好系统，再带走对应的 EFI 包
-
-**当前最新 Release：v2.6.1**
-
-<a href="https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases">
-  <img src="https://img.shields.io/badge/前往_GitHub_Releases-查看全部版本-f2a6c7?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Releases">
-</a>
-
+  <img src="https://raw.githubusercontent.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/main/机型效果图/computer1.png" width="92%" alt="macOS 桌面运行效果">
+  <p><sub>macOS 桌面运行效果</sub></p>
+  <img src="https://raw.githubusercontent.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/main/机型效果图/computer2.png" width="92%" alt="系统硬件信息">
+  <p><sub>系统与硬件信息展示</sub></p>
 </div>
-
-| 🍰 EFI 文件 | 🍎 适用系统 | 📥 |
-|:---|:---|:---:|
-| EFI-for-Catalina-BigSur.zip | Catalina / Big Sur | [下载 ↗](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases/download/v2.6.1/EFI-for-Catalina-BigSur.zip) |
-| EFI-for-Monterey.zip | Monterey | [下载 ↗](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases/download/v2.6.1/EFI-for-Monterey.zip) |
-| EFI-for-Ventura-Sonoma.zip | Ventura / Sonoma | [下载 ↗](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases/download/v2.6.1/EFI-for-Ventura-Sonoma.zip) |
-| EFI-for-Serquoia.zip | Sequoia | [下载 ↗](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases/download/v2.6.1/EFI-for-Serquoia.zip) |
-| EFI-for-Tahoe.zip | Tahoe 26 | [下载 ↗](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases/download/v2.6.1/EFI-for-Tahoe.zip) |
-
-> 💡 **下载小提示：** 请按自己准备安装的 macOS 版本选择压缩包。不要把不同系统版本的 EFI 混在一起使用。下载后先保留原始压缩包，方便出现问题时恢复。
-
-## 🧸 硬件适配清单
-
-下面是项目原有说明中记录的适配情况。实际功能可能会受到系统版本、驱动版本和硬件批次影响，建议以自己的实测结果为准。
-
-| 硬件 | 型号 | 状态 | 小备注 |
-|:---|:---|:---:|:---|
-| 🧠 CPU | Intel i7-1065G7 | 🟢 | Ice Lake 平台 |
-| 🖼️ 核显 | Iris Plus Graphics G7 | 🟡 | 原说明注明 HDMI 输出存在限制 |
-| 🎮 独显 | NVIDIA MX330 | 🔴 | 不支持，配置中屏蔽 |
-| 🔊 声卡 | Realtek ALC256 | 🟢 | 项目记录为支持 |
-| 📶 无线网卡 | Intel Wireless-AC 9461 | 🟡 | 原说明注明隔空投送不可用 |
-| 🦋 蓝牙 | Intel Bluetooth | 🟢 | 项目记录为支持 |
-| 🖱️ 触控板 | ELAN1200 | 🟡 | 偶发无响应 |
-| 🔌 Type-C | — | 🟡 | 原说明注明不支持视频输出 |
-
-**状态图例：** 🟢 项目记录支持　🟡 有限制 / 需留意　🔴 不支持
-
-## 🍓 macOS 版本对照
-
-| macOS | Release 中对应的 EFI | 备注 |
-|:---|:---|:---|
-| Catalina | Catalina / Big Sur | 共用下载包 |
-| Big Sur | Catalina / Big Sur | 共用下载包 |
-| Monterey | Monterey | 独立下载包 |
-| Ventura | Ventura / Sonoma | 共用下载包 |
-| Sonoma | Ventura / Sonoma | 共用下载包 |
-| Sequoia | Sequoia | 独立下载包 |
-| Tahoe 26 | Tahoe | v2.6.1 更新说明包含 Tahoe 支持 |
-
-> ⚠️ 有对应 EFI 压缩包，不代表每一项硬件功能都已经完美验证。升级系统前请先备份，并查看最新 Release 和 Issues。
 
 ---
 
-## 🪄 安装教程 · 一步一步来
+## EFI 下载
 
 <div align="center">
-
-### 🧺 开始之前，先准备好这些东西
-
+  <h3>选择你的 macOS 版本</h3>
+  <p>以下文件来自项目 v2.6.1 Release。请按目标系统选择，不要将不同系统版本的 EFI 混用。</p>
 </div>
 
-| 准备项目 | 用途 / 参考链接 |
-|:---|:---|
-| macOS 安装介质 | 准备与目标系统对应的安装 U 盘 |
-| 对应版本 EFI | 从上面的下载区获取 |
-| EFI 挂载工具 | [MountEFI](https://github.com/corpnewt/MountEFI) |
-| 配置编辑工具 | [ProperTree](https://github.com/corpnewt/ProperTree) / [OC Auxiliary Tools](https://github.com/ic005k/OCAuxiliaryTools) |
+| macOS 版本 | EFI 文件 | 下载 |
+|:--|:--|:--:|
+| Catalina / Big Sur | EFI-for-Catalina-BigSur.zip | [下载](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases/download/v2.6.1/EFI-for-Catalina-BigSur.zip) |
+| Monterey | EFI-for-Monterey.zip | [下载](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases/download/v2.6.1/EFI-for-Monterey.zip) |
+| Ventura / Sonoma | EFI-for-Ventura-Sonoma.zip | [下载](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases/download/v2.6.1/EFI-for-Ventura-Sonoma.zip) |
+| Sequoia | EFI-for-Serquoia.zip | [下载](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases/download/v2.6.1/EFI-for-Serquoia.zip) |
+| Tahoe 26 | EFI-for-Tahoe.zip | [下载](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases/download/v2.6.1/EFI-for-Tahoe.zip) |
+
+<p align="center">
+  <a href="https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases">
+    <img src="https://img.shields.io/badge/查看全部版本-GitHub%20Releases-2563eb?style=for-the-badge&logo=github" alt="All Releases">
+  </a>
+</p>
+
+### v2.6.1 更新记录
+
+| 更新项目 | 说明 |
+|:--|:--|
+| OpenCore | 更新至 1.0.5 |
+| macOS | 增加 macOS 26（Tahoe）支持 |
+| 风扇 | 修复风扇转速相关问题 |
+| 启动界面 | 更新 Tahoe 使用的 OpenCore 图标 |
+
+> 版本信息以仓库 Release 页面为准。下载前请查看压缩包名称和发布说明。
+
+---
+
+## 硬件兼容与功能状态
+
+以下内容依据仓库原有说明整理。不同硬件批次、BIOS 版本、macOS 版本和驱动组合可能造成实际表现差异。
+
+| 硬件 | 型号 | 状态 | 备注 |
+|:--|:--|:--:|:--|
+| 处理器 | Intel Core i7-1065G7 | <img src="https://img.shields.io/badge/支持-2ea44f?style=flat-square"> | Ice Lake 平台 |
+| 核显 | Intel Iris Plus G7 | <img src="https://img.shields.io/badge/有限支持-d69e2e?style=flat-square"> | 原说明注明 HDMI 输出不可用 |
+| 独立显卡 | NVIDIA MX330 | <img src="https://img.shields.io/badge/不支持-c0392b?style=flat-square"> | 配置中屏蔽 |
+| 声卡 | Realtek ALC256 | <img src="https://img.shields.io/badge/支持-2ea44f?style=flat-square"> | 以实际音频输入输出为准 |
+| 无线网卡 | Intel Wireless-AC 9461 | <img src="https://img.shields.io/badge/部分支持-d69e2e?style=flat-square"> | 原说明注明隔空投送不可用 |
+| 蓝牙 | Intel Bluetooth | <img src="https://img.shields.io/badge/支持-2ea44f?style=flat-square"> | 以实际连接情况为准 |
+| 触控板 | ELAN1200 | <img src="https://img.shields.io/badge/已知问题-d69e2e?style=flat-square"> | 偶发无响应 |
+| USB Type-C | — | <img src="https://img.shields.io/badge/部分支持-d69e2e?style=flat-square"> | 原说明注明不支持视频输出 |
+
+### macOS 版本对应关系
+
+| 系统 | 项目提供 EFI | 对应下载包 |
+|:--|:--:|:--|
+| Catalina | ✓ | Catalina / Big Sur |
+| Big Sur | ✓ | Catalina / Big Sur |
+| Monterey | ✓ | Monterey |
+| Ventura | ✓ | Ventura / Sonoma |
+| Sonoma | ✓ | Ventura / Sonoma |
+| Sequoia | ✓ | Sequoia |
+| Tahoe 26 | ✓ | Tahoe |
+
+---
+
+## 安装指南
+
+### 安装前准备
+
+| 准备项目 | 说明 / 工具 |
+|:--|:--|
+| EFI 文件 | 从上方下载与目标 macOS 对应的 EFI |
+| 安装介质 | 准备 macOS 安装 U 盘 |
+| EFI 挂载 | [MountEFI](https://github.com/corpnewt/MountEFI) |
+| 配置编辑 | [ProperTree](https://github.com/corpnewt/ProperTree) / [OC Auxiliary Tools](https://github.com/ic005k/OCAuxiliaryTools) |
 | ACPI 工具 | [SSDTTime](https://github.com/corpnewt/SSDTTime) |
+| 数据备份 | 备份系统数据、原 EFI 和重要配置 |
 
-### 🩷 第 1 步：检查 BIOS
+### BIOS 设置参考
 
-项目原安装说明建议检查以下选项。不同 BIOS 版本的菜单名称可能不同：
+项目原说明建议检查以下选项。不同 BIOS 版本的菜单名称和可选项目可能不同。
 
-| BIOS 选项 | 项目建议 |
-|:---|:---|
+| BIOS 项目 | 建议设置 |
+|:--|:--|
 | Secure Boot | Disabled |
 | Fast Boot | Disabled |
-| DVMT Pre-Allocated | 64 MB（如果 BIOS 提供该选项） |
+| DVMT Pre-Allocated | 64 MB（若 BIOS 提供该选项） |
 
-请先记录原有 BIOS 设置。不要随意修改不理解的选项。
+**请先记录 BIOS 原始设置。** 如果找不到对应选项，不要随意修改其他参数。
 
-### 💜 第 2 步：下载并备份 EFI
-
-1. 打开 [Releases 页面](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases)。
-2. 找到与目标 macOS 对应的 EFI 压缩包。
-3. 下载后解压到单独文件夹。
-4. 保留原始压缩包，并备份电脑中已有的 EFI。
-
-### 💛 第 3 步：按本机情况检查 ACPI
-
-项目原教程包含提取本机 ACPI 的步骤：
-
-1. 使用 [SSDTTime](https://github.com/corpnewt/SSDTTime) 读取、提取本机 ACPI。
-2. 对照项目 EFI 中的 ACPI 文件。
-3. 确认需要替换或生成的文件后再操作。
-4. 修改前备份原始文件。
-
-⚠️ 不要直接把其他电脑的 ACPI 文件照搬过来。不同硬件配置可能不兼容。
-
-### 💚 第 4 步：检查屏幕 EDID
-
-1. 读取自己笔记本屏幕的 EDID 信息。
-2. 使用 ProperTree 或 OC Auxiliary Tools 打开 config.plist。
-3. 对照项目原有显示配置，确认是否需要调整。
-4. 修改前保存一份原始 config.plist。
-
-### 🩵 第 5 步：制作安装 U 盘
-
-1. 准备 macOS 安装介质。
-2. 使用可靠的工具制作安装 U 盘。
-3. 挂载 U 盘 EFI 分区。
-4. 将选好的 EFI 文件放入 EFI 分区。
-5. 再次确认文件夹结构正确。
-
-### 💖 第 6 步：启动并安装 macOS
-
-1. 插入安装 U 盘并开机。
-2. 进入 BIOS 启动菜单。
-3. 选择 U 盘启动。
-4. 在 OpenCore 菜单中选择 macOS 安装项。
-5. 按照 macOS 安装界面提示完成安装。
-
-### 🌈 第 7 步：迁移 EFI 到硬盘
-
-系统安装完成并确认能够正常启动后：
-
-1. 使用 [MountEFI](https://github.com/corpnewt/MountEFI) 挂载系统磁盘 EFI 分区。
-2. 先备份该分区中已有的 EFI 文件夹。
-3. 再复制已经验证可启动的 EFI。
-4. 重启并确认可以从硬盘正常进入系统。
-
-### 🐻 第 8 步：配置 SMBIOS
-
-使用 ProperTree 或 OC Auxiliary Tools 检查 config.plist 中的 PlatformInfo 配置。
-
-**特别注意：** 序列号、MLB、UUID 等信息应为自己生成的独立数据，不要复制他人的三码，也不要把个人配置公开发布。
-
-### 🗺️ 安装流程小地图
+### 安装流程一览
 
 ~~~mermaid
 flowchart TD
-    A[🎀 下载对应 EFI] --> B[📦 备份原有配置]
-    B --> C[🧩 检查 ACPI / EDID]
-    C --> D[💿 制作安装 U 盘]
-    D --> E[🚀 启动 OpenCore]
-    E --> F[🍎 安装 macOS]
-    F --> G[📂 迁移 EFI]
-    G --> H[✨ 检查 SMBIOS 与硬件]
+    A[确认笔记本硬件型号] --> B[下载对应版本 EFI]
+    B --> C[备份 EFI 与重要数据]
+    C --> D[检查 ACPI / EDID 配置]
+    D --> E[制作 macOS 安装 U 盘]
+    E --> F[从 U 盘启动 OpenCore]
+    F --> G[安装 macOS]
+    G --> H[迁移 EFI 至系统磁盘]
+    H --> I[检查启动与硬件功能]
 ~~~
+
+### 详细操作步骤
+
+**01 · 下载 EFI**
+
+进入 [GitHub Releases](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases)，按 macOS 版本下载对应压缩包。
+
+**02 · 备份与解压**
+
+保留原始压缩包，备份电脑当前 EFI。不要直接覆盖唯一可用的启动文件。
+
+**03 · 检查 ACPI**
+
+项目原安装说明提及使用 SSDTTime 提取本机 ACPI。生成和替换文件前，请确认其适用于本机，并保留原始文件以便回退。
+
+**04 · 检查显示配置**
+
+项目原教程还包含 EDID 个性化配置。请读取本机屏幕 EDID，再核对 config.plist 中对应显示路径的配置；不要照搬其他面板的数据。
+
+**05 · 制作安装 U 盘**
+
+使用可靠的 macOS 安装介质制作方式创建 U 盘，并将准备好的 EFI 放入 U 盘 EFI 分区。
+
+**06 · 启动安装**
+
+进入 BIOS 启动菜单，选择 U 盘启动；在 OpenCore 菜单中选择 macOS 安装项，按安装程序提示完成安装。
+
+**07 · 迁移 EFI**
+
+系统安装完成并确认 EFI 可以正常启动后，再使用 MountEFI 挂载系统磁盘的 EFI 分区，将 EFI 文件复制过去。
+
+**08 · 检查 SMBIOS**
+
+使用 ProperTree 或 OC Auxiliary Tools 检查 PlatformInfo。序列号、MLB、UUID 等信息应由使用者自行生成，切勿复制他人的身份信息。
+
+> ⚠️ ACPI、EDID、SMBIOS 等配置需要结合实际设备核对。错误配置可能导致黑屏、无法启动或功能异常。
 
 ---
 
-## 📂 EFI 文件夹说明
+## EFI 目录结构
 
-OpenCore EFI 常见目录结构如下。每个系统版本压缩包中的实际文件可能不同，请以下载到的文件为准。
+以下为 OpenCore EFI 的结构示意。不同系统版本、不同 Release 中的文件可能有所区别，请以实际下载包为准。
 
 ~~~text
 EFI/
 ├── BOOT/
 │   └── BOOTx64.efi
 └── OC/
-    ├── ACPI/           # 🧩 ACPI 补丁与 SSDT
-    ├── Drivers/        # 🛞 UEFI 驱动
-    ├── Kexts/          # 🧰 macOS 内核扩展
-    ├── Tools/          # 🔧 OpenCore 工具
-    └── config.plist    # ⚙️ 核心配置文件
+    ├── ACPI/          # ACPI 补丁与 SSDT
+    ├── Drivers/       # UEFI 驱动
+    ├── Kexts/         # macOS 内核扩展
+    ├── Tools/         # OpenCore 工具
+    └── config.plist   # OpenCore 主配置
 ~~~
 
-### 常见 Kext / 驱动小卡片
+### 常见驱动组件
 
-| 名称 | 作用 |
-|:---|:---|
+| 组件 | 作用 |
+|:--|:--|
 | Lilu.kext | 为其他扩展提供补丁框架 |
 | VirtualSMC.kext | 提供 Apple SMC 仿真 |
 | WhateverGreen.kext | 图形相关补丁与修复 |
@@ -286,94 +279,83 @@ EFI/
 | OpenRuntime.efi | OpenCore 运行时支持 |
 | HfsPlus.efi | HFS+ 文件系统读取支持 |
 
-这些是常见组件说明，不代表每个 EFI 包都包含或启用了全部项目。请以对应版本的 config.plist 为准。
+---
 
-## 📝 版本更新记录
+## 常见问题
 
-### 🌟 v2.6.1
+<details>
+<summary><strong>Q1 · 触控板偶尔无响应怎么办？</strong></summary>
+<p>项目原有说明提及 ELAN1200 触控板存在偶发无响应情况。可尝试重启或睡眠后唤醒，并记录 macOS 版本、EFI 版本和复现步骤，以便排查。</p>
+</details>
 
-- 更新 OpenCore 至 **1.0.5**
-- 增加 macOS 26（Tahoe）支持
-- 修复风扇转速相关问题
-- 更新 Tahoe 使用的 OpenCore 图标
+<details>
+<summary><strong>Q2 · HDMI 外接显示器没有画面怎么办？</strong></summary>
+<p>项目硬件说明注明核显 HDMI 输出存在限制。请先确认显示器、线材和转接器正常，再核对当前 EFI 的显示配置。不要直接套用其他机型的 framebuffer 参数。</p>
+</details>
 
-📦 [查看 v2.6.1 Release 详情](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases/tag/v2.6.1)
+<details>
+<summary><strong>Q3 · 启动黑屏或无法进入安装界面怎么办？</strong></summary>
+<ol>
+  <li>确认 EFI 与目标 macOS 版本对应。</li>
+  <li>检查 BIOS 设置是否符合项目要求。</li>
+  <li>确认 ACPI、EDID 配置适用于本机。</li>
+  <li>恢复最近修改前的 config.plist，排除配置错误。</li>
+  <li>提交问题时附上错误截图或启动日志。</li>
+</ol>
+</details>
+
+<details>
+<summary><strong>Q4 · 如何更改默认启动系统？</strong></summary>
+<p>可在 OpenCore 启动菜单中按 Ctrl + Enter 设置默认启动项，也可以在 macOS 的“系统设置 → 通用 → 启动磁盘”中选择启动系统。</p>
+</details>
+
+<details>
+<summary><strong>Q5 · 升级 macOS 前需要注意什么？</strong></summary>
+<p>升级前请备份 EFI 和重要数据，确认项目有对应系统版本的 EFI，并先查看最新 Release 与 Issues。未经验证，不建议直接升级主力系统。</p>
+</details>
 
 ---
 
-## 💬 常见问题小问答
+## 重要说明
 
-<details>
-<summary>🐾 <strong>触控板偶尔没有反应怎么办？</strong></summary>
+- **机型限制：** 本项目针对 FL8700JP / X509JP，其他机型请勿直接套用。
+- **数据安全：** 安装、分区和升级前，请备份重要数据。
+- **SMBIOS 隐私：** 不要公开分享个人序列号、MLB、UUID 等信息。
+- **系统来源：** 请通过合法渠道获取 macOS 安装资源，并遵守 Apple 软件许可协议。
+- **使用风险：** Hackintosh 并非 Apple 官方支持方案，系统升级或硬件差异可能导致功能异常。
 
-项目原说明提到 ELAN1200 触控板可能偶发无响应。可以尝试重新启动，或睡眠后唤醒。如果问题持续出现，请在 Issue 中提供 macOS 版本、EFI 版本和复现步骤。
+## 反馈与贡献
 
-</details>
+如果你遇到问题、发现文档错误，或有新的测试结果，欢迎通过 GitHub 反馈：
 
-<details>
-<summary>🖥️ <strong>HDMI 外接显示器没有画面怎么办？</strong></summary>
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <a href="https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/issues">
+        <strong>🐛 提交 Issue</strong><br>
+        <sub>报告问题 / 分享经验</sub>
+      </a>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/pulls">
+        <strong>🔧 Pull Request</strong><br>
+        <sub>提交改进 / 修正文档</sub>
+      </a>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases">
+        <strong>📦 Releases</strong><br>
+        <sub>下载 EFI / 查看更新</sub>
+      </a>
+    </td>
+  </tr>
+</table>
 
-项目硬件说明注明核显 HDMI 输出存在限制。请先检查显示器、线材和转接器，再核对当前 EFI 的显示配置。不要直接套用其他机型的 framebuffer 参数。
+提交问题时，请尽量提供笔记本型号、硬件信息、macOS 版本、EFI 版本、复现步骤和错误截图 / 日志。
 
-</details>
+## 特别鸣谢
 
-<details>
-<summary>🌙 <strong>启动黑屏或无法进入安装界面怎么办？</strong></summary>
-
-请依次检查 EFI 是否与 macOS 版本对应、BIOS 设置是否正确，以及 ACPI / EDID 是否适用于本机。反馈时尽量附上启动日志、错误截图和 EFI 版本。
-
-</details>
-
-<details>
-<summary>⭐ <strong>如何设置默认启动系统？</strong></summary>
-
-可以在 OpenCore 启动菜单中按 Ctrl + Enter 设置默认启动项；也可以在 macOS 的“系统设置 → 通用 → 启动磁盘”中选择启动系统。
-
-</details>
-
-<details>
-<summary>🍎 <strong>升级 macOS 前要注意什么？</strong></summary>
-
-请先备份重要数据和 EFI，确认目标系统有对应 EFI，并查看最新 Release 与 Issues。不要在未经验证的情况下直接升级主力系统。
-
-</details>
-
-<details>
-<summary>🧩 <strong>可以把 EFI 用在其他 ASUS 笔记本上吗？</strong></summary>
-
-不建议直接使用。本项目针对 FL8700JP / X509JP 的特定硬件配置制作，其他型号需要单独核对 ACPI、显卡、声卡、网卡和屏幕等配置。
-
-</details>
-
-## ⚠️ 使用前请收下这张小纸条
-
-- 💾 **先备份：** 安装、分区、更新系统之前，请备份重要数据和 EFI。
-- 🧩 **核对硬件：** 不同批次硬件可能不同，请勿盲目套用。
-- 🔐 **保护隐私：** 不要公开自己的 SMBIOS 序列号、MLB、UUID 等信息。
-- 🍎 **遵守协议：** 请通过合法渠道获取 macOS 安装资源，并遵守 Apple 软件许可协议。
-- 🛠️ **了解风险：** 黑苹果运行于非 Apple 官方硬件环境，可能存在功能缺失或更新后无法启动等问题。
-
-## 💌 反馈与感谢
-
-遇到问题、发现错误或有新的适配经验，欢迎来项目页面交流：
-
-| 想做什么 | 入口 |
-|:---|:---|
-| 🐛 报告问题 | [提交 Issue](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/issues) |
-| 🔧 参与改进 | [提交 Pull Request](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/pulls) |
-| 📦 获取新版本 | [GitHub Releases](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases) |
-
-提交问题时，最好附上：
-
-1. 笔记本具体型号和硬件信息
-2. macOS 版本
-3. EFI / OpenCore 版本
-4. 问题出现的步骤
-5. 错误截图或启动日志
-
-### 🌼 特别感谢
-
-感谢以下项目与开发者提供的工具、驱动和知识资料：
+感谢以下项目与开发者提供的工具、驱动和技术资料：
 
 - [OpenCore Install Guide](https://dortania.github.io/OpenCore-Install-Guide/)
 - [Acidanthera](https://github.com/acidanthera)
@@ -387,14 +369,7 @@ EFI/
 ---
 
 <div align="center">
-
-### 🎀 谢谢你来这台小电脑做客！🎀
-
-如果这个项目帮到了你，欢迎点亮一颗 ⭐ Star 鼓励作者。
-
-<a href="https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh">🏡 回到项目主页</a>　♡　
-<a href="#-小屋目录">⬆️ 回到目录</a>
-
-<br><sub>Made with ♡ by <a href="https://github.com/bilijp153">bilijp153</a> · MIT License</sub>
-
+  <h3>如果这个项目帮到了你，欢迎点亮 ⭐ Star！</h3>
+  <p><a href="https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh">返回项目主页</a>　·　<a href="#目录">返回目录</a></p>
+  <sub>Maintained by <a href="https://github.com/bilijp153">bilijp153</a> · MIT License</sub>
 </div>
