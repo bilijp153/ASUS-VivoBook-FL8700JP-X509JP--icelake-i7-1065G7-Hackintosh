@@ -401,3 +401,43 @@ button,.btn,.inline-action,.step-controls button{min-height:40px}
  .card p,.stat em{overflow-wrap:anywhere}
  .table-wrap table{max-width:100%}
 }
+
+
+/* Phone reading layout for the complete guide: convert wide tables into labeled cards */
+@media(max-width:600px){
+ body:has(.guide-layout) .article .table-wrap{overflow:visible;border:0;background:transparent;margin:12px 0 18px}
+ body:has(.guide-layout) .article .table-wrap table{display:block;width:100%;min-width:0;border:0;border-collapse:separate;border-spacing:0;background:transparent;font-size:12px}
+ body:has(.guide-layout) .article .table-wrap thead{display:none}
+ body:has(.guide-layout) .article .table-wrap tbody{display:grid;gap:9px}
+ body:has(.guide-layout) .article .table-wrap tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--surface);min-width:0}
+ body:has(.guide-layout) .article .table-wrap tr.mobile-table-heading{display:none}
+ body:has(.guide-layout) .article .table-wrap td{display:flex;flex-direction:column;min-width:0;padding:5px 0;border:0;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+ body:has(.guide-layout) .article .table-wrap td:before{content:attr(data-label);display:block;margin-bottom:2px;color:var(--muted);font-size:10px;font-weight:750;letter-spacing:.03em}
+ body:has(.guide-layout) .article .table-wrap td:first-child{font-weight:750;color:var(--heading)}
+ body:has(.guide-layout) .article .table-wrap td:last-child:nth-child(odd){grid-column:1/-1}
+ body:has(.guide-layout) .article .table-wrap td a{overflow-wrap:anywhere}
+ body:has(.guide-layout) .article pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;overflow-x:hidden;font-size:10px;line-height:1.55}
+ body:has(.guide-layout) .article .step-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body:has(.guide-layout) .article .step-tab{font-size:11px;min-width:0;white-space:normal}
+ body:has(.guide-layout) .article .step-panel{padding:13px}
+ body:has(.guide-layout) .article .step-panel h3{font-size:18px;overflow-wrap:anywhere}
+ body:has(.guide-layout) .article .progress-head{flex-wrap:wrap;font-size:12px}
+ body:has(.guide-layout) .article .install-progress,.article .task-checklist{padding:13px}
+ body:has(.guide-layout) .device-showcase{grid-template-columns:minmax(0,1fr);min-width:0}
+ body:has(.guide-layout) .article .callout{overflow-wrap:anywhere}
+}
+
+/* Right-side full-height mobile navigation drawer */
+@media(max-width:760px){
+ .nav{z-index:1200}
+ .nav.menu-open:before{content:"";position:fixed;inset:0;background:rgba(3,8,18,.58);backdrop-filter:blur(3px);z-index:1200}
+ .mobile-menu-toggle{position:relative;z-index:1203}
+ .nav>.navlinks{position:fixed!important;top:0;right:0;bottom:0;left:auto!important;width:min(52vw,360px)!important;min-width:230px;max-width:86vw!important;height:100vh;height:100dvh;box-sizing:border-box;display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-content:start;gap:9px!important;margin:0!important;padding:82px 16px 24px!important;border:0!important;border-left:1px solid var(--line)!important;border-radius:0!important;background:var(--surface-strong)!important;box-shadow:-18px 0 48px rgba(0,0,0,.28)!important;overflow-y:auto!important;overflow-x:hidden!important;white-space:normal!important;visibility:hidden;transform:translateX(105%);transition:transform .26s ease,visibility .26s ease;z-index:1202}
+ .nav.menu-open>.navlinks{visibility:visible;transform:translateX(0)}
+ .navlinks>a,.navlinks>.theme-toggle,.navlinks>.language-control{grid-column:1!important;width:100%;min-width:0;justify-self:stretch;justify-content:flex-start;min-height:46px;padding:12px 13px!important;border:1px solid var(--line);border-radius:11px;background:var(--surface);font-size:13px!important}
+ .navlinks>.language-control{display:flex;flex-wrap:wrap;gap:7px}
+ .navlinks>.language-control select{max-width:100%;flex:1;min-width:0}
+ .navlinks>a[href*="github.com"]{grid-column:1!important}
+}
+@media(max-width:380px){.nav>.navlinks{min-width:220px;padding-left:13px!important;padding-right:13px!important}}
+@media(prefers-reduced-motion:reduce){.nav>.navlinks{transition:none}}
