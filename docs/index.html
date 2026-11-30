@@ -70,7 +70,7 @@
 const close=()=>{header.classList.remove('menu-open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','展开导航菜单');};
 toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';header.classList.toggle('menu-open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'收起导航菜单':'展开导航菜单');});
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));
-document.addEventListener('click',e=>{if(!header.contains(e.target))close();});
+document.addEventListener('click',e=>{if(header.classList.contains('menu-open')&&!nav.contains(e.target)&&!toggle.contains(e.target))close();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
 })();
 </script></body></html>
