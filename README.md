@@ -119,9 +119,10 @@ EFI/
 graph TD
     A[下载EFI文件] --> B[提取本机ACPI表]
     B --> C[替换ACPI文件]
-    C --> D[启动安装]
-    D --> E[迁移EFI到系统分区]
-    E --> F[配置SMBIOS]
+    C --> D[替换EDID数值]
+    D --> E[启动安装]
+    E --> F[迁移EFI到系统分区]
+    F --> G[配置SMBIOS]
 ```
 
 ### 详细步骤
