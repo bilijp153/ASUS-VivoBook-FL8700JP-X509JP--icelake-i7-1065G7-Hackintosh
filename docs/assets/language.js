@@ -4,6 +4,21 @@
  const dictionaries={
  'en':{
  '项目首页':'Home','EFI 下载':'EFI Download','版本与更新':'Changelog','完整指南':'Installation Guide','常见问题':'FAQ','鸣谢与联系':'Acknowledgements & Contact','GitHub':'GitHub',
+ '跟随系统':'Follow system','浅色模式':'Light mode','深色模式':'Dark mode','自动':'Auto','切换主题模式':'Toggle theme','选择网站语言':'Select language',
+ '把 macOS 带到 VivoBook。为 FL8700JP / X509JP 打造的 EFI 配置、硬件适配记录与安装资源。':'Bring macOS to VivoBook. EFI configuration, hardware compatibility notes, and installation resources for FL8700JP / X509JP.',
+ '获取 EFI 下载 ↗':'Download EFI ↗','查看完整安装指南':'View installation guide','选择你的 macOS 版本':'Choose your macOS version','全部版本与更新记录 ↗':'All releases and changelog ↗',
+ '适用于 Catalina 与 Big Sur 的 EFI 配置包。':'EFI package for Catalina and Big Sur.','Monterey 专用 EFI 配置包。':'EFI package for Monterey.','适用于 Ventura 与 Sonoma 的配置包。':'EFI package for Ventura and Sonoma.','Sequoia 对应 EFI 配置包。':'EFI package for Sequoia.','面向 macOS 26 的 EFI 配置包。':'EFI package for macOS 26.',
+ '安装与排障手册':'Installation & Troubleshooting Manual','查看 BIOS、ACPI、EDID、安装步骤和问题处理。':'BIOS, ACPI, EDID, installation steps, and troubleshooting.','打开完整指南 ↗':'Open full guide ↗','下载 EFI ↗':'Download EFI ↗',
+ '硬件兼容性一览':'Hardware Compatibility','查看详细说明 ↗':'View details ↗','组件':'Component','设备':'Device','状态':'Status','备注':'Notes','可用':'Working','部分可用':'Partially working','不支持':'Not supported','已知问题':'Known issue',
+ '状态为当前项目记录，具体表现可能因 macOS 版本、驱动版本和硬件批次而异。':'Status reflects current project testing; results may vary by macOS version, driver version, and hardware revision.',
+ '下载、安装与问题解答，一处查阅':'Downloads, installation, and answers in one place','设备规格':'Device Specifications','查看 CPU、核显、独显、音频、无线网卡与触控板等设备信息。':'View CPU, integrated and discrete graphics, audio, wireless, trackpad, and other hardware details.',
+ '安装流程':'Installation Process','从 BIOS 设置、EFI 准备、ACPI / EDID 检查到安装后迁移。':'From BIOS setup and EFI preparation to ACPI / EDID checks and post-install migration.',
+ '常见问题':'FAQ','整理 48 个常见问题，分为安装与启动、硬件与功能、配置与维护三类，支持关键词搜索与分类查阅。':'Browse 48 FAQs across installation and boot, hardware and features, and configuration and maintenance, with keyword search and category filters.',
+ '浏览常见问题 ↗':'Browse FAQs ↗','进入完整文档中心 ↗':'Open documentation ↗','查看全部常见问题':'View all FAQs','提交问题反馈':'Report an issue',
+ '安装、分区或升级前请备份数据与 EFI。Hackintosh 并非 Apple 官方支持方案；请使用合法获取的 macOS 安装资源，并自行生成和保管 SMBIOS 信息。':'Back up your data and EFI before installation, partitioning, or upgrades. Hackintosh is not supported by Apple. Use legally obtained macOS installation resources and generate and protect your own SMBIOS information.',
+ 'Maintained by':'Maintained by','GitHub Repository':'GitHub Repository','MIT License':'MIT License',
+ 'ENGINEERED FOR VIVOBOOK · POWERED BY OPENCORE':'MADE FOR VIVOBOOK · POWERED BY OPENCORE','DOWNLOAD CENTER':'DOWNLOAD CENTER','HARDWARE STATUS':'HARDWARE STATUS','PROJECT DETAILS':'PROJECT DETAILS',
+ 'Integrated Graphics':'Integrated Graphics','EFI packages':'EFI packages','Version 1.0.5':'Version 1.0.5'
  '鸣谢与联系':'Acknowledgements & Contact','鸣谢与联系.':'Acknowledgements & Contact.','感谢参与维护、测试、驱动开发，以及持续分享技术资料的开发者和开源社区。':'Thanks to the developers and open-source community for maintenance, testing, driver development, and sharing technical resources.',
  '项目团队':'Project Team','项目维护':'Project Maintainer','测试验证':'Testing & Validation','联系方式与反馈':'Contact & Feedback','项目邮箱':'Project Email','技术交流与问题反馈':'Technical discussion and issue reports',
  '语言切换':'Language','选择网站语言':'Select language','自动':'Auto','简体中文':'简体中文','繁體中文':'繁體中文','English':'English',
@@ -36,7 +51,7 @@
    else {value=localizeChinese(trim);if(lang==='zh-TW')value=toTraditional(value);}
    if(value!==trim)n.nodeValue=raw.replace(trim,value);
   });
-  document.querySelectorAll('[placeholder]').forEach(el=>{const p=el.getAttribute('placeholder');if(lang==='en'&&dict[p])el.setAttribute('placeholder',dict[p]);else if(lang==='zh-TW')el.setAttribute('placeholder',toTraditional(p));});
+  document.querySelectorAll('[placeholder],[aria-label],[title]').forEach(el=>['placeholder','aria-label','title'].forEach(attr=>{const p=el.getAttribute(attr);if(!p)return;if(lang==='en'&&dict[p])el.setAttribute(attr,dict[p]);else if(lang==='zh-TW')el.setAttribute(attr,toTraditional(localizeChinese(p)));else if(lang==='zh-CN')el.setAttribute(attr,localizeChinese(p));}));
   document.documentElement.lang=lang;
  }
  const select=document.getElementById('site-language');if(!select)return;
