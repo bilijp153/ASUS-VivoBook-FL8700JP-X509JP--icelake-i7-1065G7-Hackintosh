@@ -347,3 +347,57 @@ button,.btn,.inline-action,.step-controls button{min-height:40px}
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
 }
+
+
+/* Mobile navigation drawer */
+.mobile-menu-toggle{display:none;align-items:center;justify-content:center;flex-direction:column;gap:5px;width:44px;height:42px;padding:9px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);cursor:pointer}
+.mobile-menu-toggle span{display:block;width:19px;height:2px;border-radius:2px;background:currentColor;transition:transform .22s ease,opacity .22s ease}
+.mobile-menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(7px) rotate(45deg)}
+.mobile-menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.mobile-menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:760px){
+ .nav{position:relative;display:grid!important;grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:0 10px;padding:11px 0!important}
+ .nav>.brand{grid-column:1;grid-row:1;font-size:14px}
+ .mobile-menu-toggle{display:flex;grid-column:2;grid-row:1;justify-self:end;z-index:5}
+ .nav>.navlinks{display:none!important;grid-column:1/-1;grid-row:2;order:initial!important;flex:none!important;width:100%;max-width:none;margin:10px 0 0!important;padding:12px!important;overflow:visible!important;white-space:normal!important;display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px!important;border:1px solid var(--line);border-radius:15px;background:var(--surface-strong);box-shadow:0 16px 38px rgba(0,0,0,.22)}
+ .nav.menu-open>.navlinks{display:grid!important}
+ .navlinks>a{display:flex;align-items:center;min-height:42px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:12px!important;white-space:normal!important}
+ .navlinks>a:hover{background:var(--panel2)}
+ .navlinks>.theme-toggle{grid-column:1;justify-self:stretch;justify-content:center;min-height:42px}
+ .navlinks>.theme-toggle .theme-label{display:inline!important}
+ .navlinks>.language-control{grid-column:2;justify-self:stretch;justify-content:center;margin:0!important;min-height:42px}
+ .navlinks>.language-control select{max-width:100px}
+ .navlinks>a[href*="github.com"]{grid-column:1/-1}
+}
+
+/* Compact, readable hardware compatibility cards on phones */
+@media(max-width:600px){
+ #compat .section-head{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+ #compat .section-head> a{font-size:12px}
+ #compat .table-wrap{overflow:visible;border:0;background:transparent}
+ #compat table{display:block;width:100%;min-width:0;border-collapse:separate;border-spacing:0}
+ #compat thead{display:none}
+ #compat tbody{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+ #compat tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px;padding:13px 14px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,var(--panel),var(--panel2));box-shadow:0 6px 18px rgba(0,0,0,.08)}
+ #compat td{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:6px 0;border:0;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+ #compat td:before{display:block;margin-bottom:3px;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.04em}
+ #compat td:nth-child(1){grid-column:1/-1;padding-top:0;font-size:14px;font-weight:800;color:var(--heading)}
+ #compat td:nth-child(1):before{content:"组件"}
+ #compat td:nth-child(2):before{content:"设备"}
+ #compat td:nth-child(3):before{content:"状态"}
+ #compat td:nth-child(4){grid-column:1/-1;border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
+ #compat td:nth-child(4):before{content:"备注"}
+ #compat td:nth-child(3){font-weight:750}
+ #compat>p,.section#compat>p{font-size:11px!important;line-height:1.6;margin-top:12px}
+}
+
+/* Reduce oversized blocks and prevent accidental horizontal overflow */
+@media(max-width:600px){
+ .section{min-width:0}
+ .section-head h2{font-size:23px}
+ .callout{padding:14px;font-size:12px}
+ .hero-visual .device{max-width:100%}
+ .stats .stat,.grid .card{min-width:0}
+ .card p,.stat em{overflow-wrap:anywhere}
+ .table-wrap table{max-width:100%}
+}
