@@ -49,3 +49,69 @@ td{color:var(--text)}
 @keyframes gradient-drift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 @media(max-width:800px){.theme-toggle{padding:7px 9px}.theme-label{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* ── VivoBook 3D hero motion ─────────────────────────────────────── */
+.hero-visual{
+ perspective:1100px;
+ transform-style:preserve-3d;
+ isolation:isolate;
+}
+.hero-visual::before{
+ content:"";
+ position:absolute;
+ z-index:-1;
+ width:82%;height:28%;
+ left:9%;bottom:13%;
+ border:1px solid color-mix(in srgb,var(--cyan) 34%,transparent);
+ border-radius:50%;
+ transform:rotateX(72deg) translateZ(-34px);
+ box-shadow:0 0 28px color-mix(in srgb,var(--blue) 22%,transparent),inset 0 0 22px color-mix(in srgb,var(--violet) 15%,transparent);
+ opacity:.7;
+ animation:orbit-breathe 5.5s ease-in-out infinite;
+}
+.hero-visual::after{
+ content:"";
+ position:absolute;
+ z-index:2;
+ left:18%;right:18%;top:12%;height:54%;
+ border-radius:50%;
+ background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.16) 49%,transparent 62%);
+ filter:blur(13px);
+ opacity:0;
+ pointer-events:none;
+ animation:screen-sheen 8s ease-in-out infinite;
+}
+.hero-visual .device{
+ transform-origin:50% 62%;
+ transform-style:preserve-3d;
+ backface-visibility:visible;
+ animation:vivo-3d-turn 12s cubic-bezier(.45,0,.55,1) infinite;
+ will-change:transform,filter;
+ filter:drop-shadow(0 30px 34px rgba(0,0,0,.34)) drop-shadow(0 0 18px color-mix(in srgb,var(--blue) 13%,transparent));
+}
+.hero-visual:hover .device{
+ animation-play-state:paused;
+ transform:rotateX(5deg) rotateY(-9deg) translateY(-8px) scale(1.025);
+}
+.hero-visual:hover::before{opacity:1;transform:rotateX(72deg) translateZ(-25px) scale(1.05)}
+@keyframes vivo-3d-turn{
+ 0%,100%{transform:rotateX(2deg) rotateY(-7deg) translateY(0) scale(1)}
+ 25%{transform:rotateX(4deg) rotateY(0deg) translateY(-5px) scale(1.012)}
+ 50%{transform:rotateX(2deg) rotateY(7deg) translateY(0) scale(1)}
+ 75%{transform:rotateX(0deg) rotateY(0deg) translateY(-4px) scale(1.01)}
+}
+@keyframes orbit-breathe{
+ 0%,100%{opacity:.45;scale:.96}
+ 50%{opacity:.9;scale:1.04}
+}
+@keyframes screen-sheen{
+ 0%,30%,100%{opacity:0;transform:translateX(-18%)}
+ 45%{opacity:.55}
+ 65%{opacity:0;transform:translateX(18%)}
+}
+@media(hover:none){
+ .hero-visual:hover .device{animation-play-state:running;transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-visual .device,.hero-visual::before,.hero-visual::after{animation:none!important}
+}
