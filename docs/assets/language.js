@@ -18,7 +18,7 @@
  '安装、分区或升级前请备份数据与 EFI。Hackintosh 并非 Apple 官方支持方案；请使用合法获取的 macOS 安装资源，并自行生成和保管 SMBIOS 信息。':'Back up your data and EFI before installation, partitioning, or upgrades. Hackintosh is not supported by Apple. Use legally obtained macOS installation resources and generate and protect your own SMBIOS information.',
  'Maintained by':'Maintained by','GitHub Repository':'GitHub Repository','MIT License':'MIT License',
  'ENGINEERED FOR VIVOBOOK · POWERED BY OPENCORE':'MADE FOR VIVOBOOK · POWERED BY OPENCORE','DOWNLOAD CENTER':'DOWNLOAD CENTER','HARDWARE STATUS':'HARDWARE STATUS','PROJECT DETAILS':'PROJECT DETAILS',
- 'Integrated Graphics':'Integrated Graphics','EFI packages':'EFI packages','Version 1.0.5':'Version 1.0.5'
+ 'Integrated Graphics':'Integrated Graphics','EFI packages':'EFI packages','Version 1.0.5':'Version 1.0.5',
  '鸣谢与联系':'Acknowledgements & Contact','鸣谢与联系.':'Acknowledgements & Contact.','感谢参与维护、测试、驱动开发，以及持续分享技术资料的开发者和开源社区。':'Thanks to the developers and open-source community for maintenance, testing, driver development, and sharing technical resources.',
  '项目团队':'Project Team','项目维护':'Project Maintainer','测试验证':'Testing & Validation','联系方式与反馈':'Contact & Feedback','项目邮箱':'Project Email','技术交流与问题反馈':'Technical discussion and issue reports',
  '语言切换':'Language','选择网站语言':'Select language','自动':'Auto','简体中文':'简体中文','繁體中文':'繁體中文','English':'English',
@@ -35,8 +35,11 @@
  function toTraditional(s){return Array.from(s).map(ch=>traditional[ch]||ch).join('')}
  function localizeChinese(value){
   const names=[
+   [/OPENCORE PROJECT/g,'开放核心项目'],[/INTEL ICE LAKE/g,'英特尔冰湖平台'],[/ENGINEERED FOR VIVOBOOK/g,'专为华硕灵耀打造'],[/POWERED BY OPENCORE/g,'采用开放核心引导'],
+   [/DOWNLOAD CENTER/g,'下载中心'],[/HARDWARE STATUS/g,'硬件状态'],[/PROJECT DETAILS/g,'项目详情'],[/VERSION HISTORY/g,'版本记录'],
    [/PROCESSOR/g,'处理器'],[/GRAPHICS/g,'图形处理器'],[/BOOTLOADER/g,'启动引导'],[/LATEST RELEASE/g,'最新版本'],[/LATEST/g,'最新'],[/DOCUMENTATION/g,'文档'],
    [/LEGACY/g,'旧版系统'],[/MONTEREY/g,'蒙特雷'],[/VENTURA/g,'文图拉'],[/SONOMA/g,'索诺玛'],[/SEQUOIA/g,'红杉'],[/TAHOE/g,'太浩'],
+   [/Integrated Graphics/g,'集成显卡'],[/EFI packages/g,'EFI 配置包'],[/Version 1\\.0\\.5/g,'版本 1.0.5'],[/Ice Lake/g,'冰湖'],[/Core i7/g,'酷睿 i7'],[/Iris Plus/g,'锐炬 Plus'],[/OpenCore/g,'开放核心'],
    [/Catalina/g,'卡特琳娜'],[/Big Sur/g,'大苏尔'],[/Monterey/g,'蒙特雷'],[/Ventura/g,'文图拉'],[/Sonoma/g,'索诺玛'],[/Sequoia/g,'红杉'],[/Tahoe/g,'太浩']
   ];
   for(const [pattern,label] of names)value=value.replace(pattern,label);
