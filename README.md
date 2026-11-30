@@ -1,280 +1,277 @@
 <div align="center">
-  <img src="./机型效果图/hackintosh-cn.png#gh-light-mode-only" width="180" alt="Hackintosh Logo">
-  <img src="./机型效果图/hackintosh-cndark.png#gh-dark-mode-only" width="180" alt="Hackintosh Logo">
-  <h1>让 Windows 笔记本完美运行 macOS</h1>
-  <small>
-    <strong>简体中文</strong> |
-    <a href="README_繁體中文.md">繁體中文</a> | 
-    <a href="README_en.md">English</a>
-  </small>
-  <p>为华硕 VivoBook FL8700JP (X509JP) 定制的黑苹果解决方案</p>
-  
-  <div>
-    <img src="https://img.shields.io/badge/OpenCore-1.0.4-blue?style=flat-square&logo=apple" alt="OpenCore">
-    <img src="https://img.shields.io/badge/macOS-Catalina→Sequoia-green?style=flat-square&logo=apple" alt="macOS Support">
-    <img src="https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square" alt="License">
-  </div>
+
+  <img src="./机型效果图/hackintosh-cn.png#gh-light-mode-only" width="160" alt="Hackintosh">
+  <img src="./机型效果图/hackintosh-cndark.png#gh-dark-mode-only" width="160" alt="Hackintosh">
+
+  <h1>ASUS VivoBook Hackintosh</h1>
+  <h3>FL8700JP / X509JP · Intel Ice Lake</h3>
+  <p>为 ASUS VivoBook FL8700JP / X509JP 定制的 OpenCore EFI 项目</p>
+
+  <p>
+    <a href="./README.md">简体中文</a> ·
+    <a href="./README_繁體中文.md">繁體中文</a> ·
+    <a href="./README_en.md">English</a>
+  </p>
+
+  <p>
+    <img src="https://img.shields.io/badge/OpenCore-1.0.5-5965E0?style=for-the-badge&logo=apple&logoColor=white" alt="OpenCore 1.0.5">
+    <img src="https://img.shields.io/badge/macOS-Tahoe%2026-111827?style=for-the-badge&logo=apple&logoColor=white" alt="macOS Tahoe">
+    <img src="https://img.shields.io/badge/Release-v2.6.1-238636?style=for-the-badge" alt="Release v2.6.1">
+  </p>
+
+  <p>
+    <a href="https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases"><strong>⬇️ 下载 EFI</strong></a>
+    &nbsp; · &nbsp;
+    <a href="https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/issues"><strong>问题反馈</strong></a>
+    &nbsp; · &nbsp;
+    <a href="https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh"><strong>项目源码</strong></a>
+  </p>
 </div>
 
 ---
 
-## 📚 目录导航
+## 🧭 快速导航
 
-1. [🖥 项目结构](#-项目结构)
-2. [💻 硬件支持](#-硬件支持)
-3. [🖥️ 系统兼容](#️-系统兼容)
-4. [⚙️ 安装指南](#️-安装指南)
-5. [🛠️ 高级配置](#️-高级配置)
-6. [❓ 常见问题](#-常见问题)
-7. [⚠️ 重要提示](#️-重要提示)
-8. [🤝 参与贡献](#-参与贡献)
----
-
-## 🖥 项目结构
-
-### EFI 配置文件结构
-
-```bash
-EFI/
-├── BOOT/
-│   └── BOOTx64.efi              # 引导文件
-└── OC/
-    ├── ACPI/                    # 系统补丁与修复
-    │   ├── SSDT-AWAC.aml        # 时钟控制器修复
-    │   ├── SSDT-EC-USBX.aml     # 嵌入式控制器
-    │   └── SSDT-PLUG.aml        # CPU电源管理
-    ├── Kexts/                   # 核心硬件驱动
-    │   ├── Lilu.kext            # 核心插件
-    │   ├── VirtualSMC.kext      # 系统管理控制器
-    │   ├── WhateverGreen.kext   # 显卡修复
-    │   └── AppleALC.kext        # 声卡驱动
-    ├── Drivers/                 # OpenCore 引导驱动
-    │   ├── OpenRuntime.efi      # 运行时服务
-    │   └── HfsPlus.efi          # HFS+文件系统支持
-    ├── config.plist             # 主配置文件
-    └── Tools/                   # 实用工具集合
-```
-
-### ⚠️ 重要说明
-
-- **专属适配**：仅适用于华硕 FL8700JP (X509JP) 特定机型  
-- **系统准备**：需自行获取 macOS 安装镜像  
-- **风险提示**：操作前请务必备份重要数据  
-- **授权许可**：遵循 [MIT 许可证](LICENSE)，禁止商业用途  
+| 项目概览 | 硬件与兼容性 | 安装与支持 |
+|:---:|:---:|:---:|
+| [项目介绍](#-项目介绍) | [硬件配置](#-硬件配置与功能状态) | [安装指南](#-安装指南) |
+| [版本下载](#-版本与下载) | [系统版本](#-macos-版本) | [EFI 结构](#-efi-目录结构) |
+| [更新日志](#-v261-更新内容) | [已知问题](#-已知问题) | [常见问题](#-常见问题) |
 
 ---
 
-## 📸 效果展示
+## 🖥️ 项目介绍
 
-<div align="center">
-  <img src="https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-icelake-1065G7-Hackintosh/blob/main/机型效果图/computer1.png" width="45%" alt="系统概览">
-  <img src="https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-icelake-1065G7-Hackintosh/blob/main/机型效果图/computer2.png" width="45%" alt="硬件信息">
-</div>
+本项目为 ASUS VivoBook FL8700JP / X509JP 笔记本提供定制化 OpenCore EFI，目标是在 Intel Ice Lake 平台上运行 macOS。
+
+| 项目 | 配置 |
+|---|---|
+| 笔记本型号 | ASUS VivoBook FL8700JP / X509JP |
+| 处理器 | Intel Core i7-1065G7 |
+| 核显 | Intel Iris Plus Graphics G7 |
+| 引导程序 | OpenCore |
+| 当前 Release | v2.6.1 |
+| 项目作者 | [@bilijp153](https://github.com/bilijp153) |
+
+> ⚠️ 本 EFI 面向特定硬件配置。同系列设备也可能因 BIOS、屏幕、无线网卡等硬件差异而无法直接通用。使用前请先核对自己的硬件。
+
+## 📦 版本与下载
+
+<blockquote>
+<strong>最新 Release：v2.6.1</strong><br>
+请根据准备安装的 macOS 版本选择对应 EFI。不同系统版本的 EFI 不建议混用。
+</blockquote>
+
+| 下载文件 | 对应 macOS |
+|---|---|
+| [EFI-for-Catalina-BigSur.zip](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases/download/v2.6.1/EFI-for-Catalina-BigSur.zip) | Catalina / Big Sur |
+| [EFI-for-Monterey.zip](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases/download/v2.6.1/EFI-for-Monterey.zip) | Monterey |
+| [EFI-for-Ventura-Sonoma.zip](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases/download/v2.6.1/EFI-for-Ventura-Sonoma.zip) | Ventura / Sonoma |
+| [EFI-for-Serquoia.zip](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases/download/v2.6.1/EFI-for-Serquoia.zip) | Sequoia |
+| [EFI-for-Tahoe.zip](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases/download/v2.6.1/EFI-for-Tahoe.zip) | Tahoe 26 |
+
+**[查看全部 Release 与历史版本 →](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases)**
+
+## ✨ v2.6.1 更新内容
+
+- 更新 OpenCore 至 **1.0.5**
+- 增加 macOS 26（Tahoe）支持
+- 修复风扇转速相关问题
+- 更新 Tahoe 使用的 OpenCore 图标
+
+## 💻 硬件配置与功能状态
+
+以下状态根据项目原有说明整理，实际表现可能受系统版本、驱动版本及硬件批次影响。
+
+| 硬件 | 型号 / 规格 | 项目记录 |
+|---|---|---|
+| CPU | Intel Core i7-1065G7 | ✅ 支持 |
+| 核显 | Intel Iris Plus Graphics G7 | ⚠️ HDMI 输出存在限制 |
+| 独立显卡 | NVIDIA GeForce MX330 | ❌ 不支持，配置中屏蔽 |
+| 声卡 | Realtek ALC256 | ✅ 支持 |
+| 无线网卡 | Intel Wireless-AC 9461 | ⚠️ 隔空投送不可用 |
+| 蓝牙 | Intel Bluetooth | ✅ 支持 |
+| 触控板 | ELAN1200 | ⚠️ 偶发无响应 |
+| USB Type-C | — | ⚠️ 不支持视频输出 |
+
+> 表格中的状态是项目说明中的记录，不代表所有系统版本、所有设备批次都已完成验证。遇到差异请以实际测试为准。
+
+## 🍎 macOS 版本
+
+| macOS 版本 | 对应 EFI 包 |
+|---|---|
+| Catalina | Catalina / Big Sur |
+| Big Sur | Catalina / Big Sur |
+| Monterey | Monterey |
+| Ventura | Ventura / Sonoma |
+| Sonoma | Ventura / Sonoma |
+| Sequoia | Sequoia |
+| Tahoe 26 | Tahoe |
+
+Release 中提供了对应版本的 EFI 压缩包，但“提供 EFI”不等于所有硬件功能均已完美支持。升级前请先备份并查看最新反馈。
 
 ---
 
-## 💻 硬件支持
+## 🛠️ 安装指南
 
-| 组件         | 型号                      | 状态       | 详细说明               |
-|--------------|---------------------------|------------|------------------------|
-| **处理器**   | Intel i7-1065G7           | ✅ 完美支持 | Ice Lake 架构优化     |
-| **核显**     | Intel Iris Plus G7        | ⚠️ 基本支持 | 不支持 HDMI 输出      |
-| **独立显卡** | NVIDIA MX330              | ❌ 不支持   | 已在配置中屏蔽        |
-| **音频**     | Realtek ALC256            | ✅ 完美支持 | 自动切换输入/输出设备 |
-| **无线网络** | Intel Wireless-AC 9461    | ⚠️ 部分支持 | 不支持隔空投送       |
-| **触控板**   | ELAN1200                  | ⚠️ 基本支持 | 偶发无响应            |
-| **Type-C**   | -                         | ⚠️ 部分支持 | 不支持视频输出        |
-| **蓝牙**     | Intel Bluetooth           | ✅ 完美支持 | 完整功能              |
+### 安装前准备
 
----
+- 准备 USB 闪存盘及 macOS 安装介质。
+- 下载与目标 macOS 版本对应的 EFI。
+- 备份电脑重要数据及现有 EFI。
+- 准备 EFI 挂载工具：[MountEFI](https://github.com/corpnewt/MountEFI)。
+- 准备配置编辑工具：[ProperTree](https://github.com/corpnewt/ProperTree) 或 [OC Auxiliary Tools](https://github.com/ic005k/OCAuxiliaryTools)。
 
-## 🖥️ 系统兼容
+### BIOS 设置
 
-| macOS 版本   | 兼容状态 | 最低要求版本 |
-|--------------|----------|--------------|
-| **Catalina** | ✅ 完美  | 10.15.4      |
-| **Big Sur**  | ✅ 完美  | 11.0         |
-| **Monterey** | ✅ 完美  | 12.0         |
-| **Ventura**  | ✅ 完美  | 13.0         |
-| **Sonoma**   | ✅ 完美  | 14.0         |
-| **Sequoia**  | ✅ 完美  | 15.0         |
----
+项目原说明建议检查以下选项，具体菜单名称会因 BIOS 版本而不同：
 
-## ⚙️ 安装指南
+| 选项 | 项目建议 |
+|---|---|
+| Secure Boot | Disabled |
+| Fast Boot | Disabled |
+| DVMT Pre-Allocated | 64 MB（若 BIOS 提供该选项） |
 
-### 准备工作
-
-1. **BIOS 设置**：
-   - 禁用 Secure Boot
-   - 关闭 Fast Boot
-   - 设置 DVMT 预分配为 64M
-
-2. **安装介质**：
-   - 下载 macOS 镜像（推荐[黑果小兵的部落阁](https://blog.daliansky.net/)）
-   - 使用 [BalenaEtcher](https://www.balena.io/etcher/) 创建安装U盘
+修改 BIOS 前请记录原始设置，不要更改不理解的选项。
 
 ### 安装流程
 
-```mermaid
-graph TD
-    A[下载EFI文件] --> B[提取本机ACPI表]
-    B --> C[替换ACPI文件]
-    C --> D[替换EDID数值]
-    D --> E[启动安装]
-    E --> F[迁移EFI到系统分区]
-    F --> G[配置SMBIOS]
-```
+~~~mermaid
+flowchart TD
+    A[下载对应版本 EFI] --> B[备份原有 EFI]
+    B --> C[提取本机 ACPI]
+    C --> D[检查并配置 EDID]
+    D --> E[制作 macOS 安装 U 盘]
+    E --> F[从 U 盘启动 OpenCore]
+    F --> G[安装 macOS]
+    G --> H[迁移 EFI 到系统分区]
+    H --> I[配置并检查 SMBIOS]
+~~~
 
 ### 详细步骤
 
-1. **下载项目文件**  
-   访问 [发布页面](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-Hackintosh/releases) 下载最新EFI
+1. **下载 EFI**：前往 [Releases 页面](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases)，选择对应 macOS 版本。
+2. **备份原始配置**：保留下载的原始压缩包，并备份当前 EFI。
+3. **检查本机 ACPI**：项目原教程建议使用 [SSDTTime](https://github.com/corpnewt/SSDTTime) 提取本机 ACPI，并按实际情况生成或替换所需文件。
+4. **检查屏幕 EDID**：根据本机面板读取 EDID，并核对显示配置。不要直接使用其他设备的 EDID。
+5. **制作安装 U 盘**：使用可靠工具创建 macOS 安装介质，将对应 EFI 放入 U 盘的 EFI 分区。
+6. **启动安装程序**：从 BIOS 启动菜单选择 U 盘，在 OpenCore 菜单中进入 macOS 安装程序。
+7. **迁移 EFI**：确认系统可以正常启动后，使用 MountEFI 将 EFI 放入系统磁盘的 EFI 分区。
+8. **配置 SMBIOS**：使用 ProperTree 或 OC Auxiliary Tools 检查 PlatformInfo。序列号、MLB、UUID 等信息必须自行生成，切勿照搬他人数据。
 
-2. **提取本机 ACPI 表**  
-   ```bash
-   # 使用 SSDTTime 提取必要文件
-   SSDTTime 提取 → FACP.aml → 重命名为 SSDT-FACP.aml
-   ```
-3. **替换配置文件**  
-   将生成的SSDT文件放入 `EFI/OC/ACPI` 目录
+> ⚠️ ACPI、EDID 和 SMBIOS 均可能需要按本机情况调整。错误配置可能导致黑屏、无法启动或硬件功能异常。
 
-4. **提取本机 EDID**  
-   ```bash
-   # 使用 工具 提取笔记本显示器EDID
-   EDID 提取 → 打开config → 找到DP-PciRoot(0x0)/Pci(0x2,0x0) → 修改AAPL00,override-no-connect的EDID数值为自己的EDID
-   ```   
+## 🗂️ EFI 目录结构
 
-5. **启动安装**  
-   - 从U盘启动进入 OpenCore
-   - 选择 "Install macOS XXX"
-   - 按照屏幕提示完成安装
+以下为 OpenCore EFI 的常见结构示意，实际内容以各 Release 压缩包为准。
 
-6. **迁移 EFI**  
-   安装完成后，使用 [MountEFI](https://github.com/corpnewt/MountEFI) 工具将EFI迁移到系统分区
+~~~text
+EFI/
+├── BOOT/
+│   └── BOOTx64.efi
+└── OC/
+    ├── ACPI/       # ACPI 补丁与 SSDT
+    ├── Drivers/    # UEFI 驱动
+    ├── Kexts/      # macOS 内核扩展
+    ├── Tools/      # OpenCore 工具
+    └── config.plist
+~~~
 
-7. **SMBIOS 配置**  
-   ```bash
-   1. 使用 OCAuxiliaryTools 编辑 config.plist
-   2. 设置机型为 MacBookPro16,2
-   3. 生成三码并验证
-   ```
+### 常见组件说明
 
----
+| 组件 | 主要用途 |
+|---|---|
+| Lilu.kext | 为其他扩展提供补丁框架 |
+| VirtualSMC.kext | Apple SMC 仿真 |
+| WhateverGreen.kext | 图形相关补丁与修复 |
+| AppleALC.kext | 音频驱动与布局支持 |
+| OpenRuntime.efi | OpenCore 运行时支持 |
+| HfsPlus.efi | HFS+ 文件系统读取支持 |
 
-## 🛠️ 高级配置
+实际启用的驱动、Kext 和 ACPI 项目请以对应版本的 config.plist 为准。
 
-### 双系统安装 (BootCamp)
+## ⚙️ 双系统与进阶配置
 
-```mermaid
-graph LR
-    A[下载 brigadier] --> B[生成 BootCamp 文件]
-    B --> C[复制到 Windows 分区]
-    C --> D[修改 config.plist]
-    D --> E[安装 BootCamp 驱动]
-    E --> F[恢复 config 设置]
-```
+原项目提供了通过 [Brigadier](https://github.com/corpnewt/brigadier) 获取 Boot Camp 支持文件的配置思路。双系统涉及 SMBIOS、Windows 驱动及启动项，操作前请备份配置。
 
-1. 从 [brigadier](https://github.com/corpnewt/brigadier) 获取 BootCamp 支持文件
-2. 将生成的 BootCamp 文件夹复制到 Windows 系统盘
-3. 修改 config.plist:
-   ```xml
-   <key>PlatformInfo</key>
-   <dict>
-     <key>updateSMBIOSMode</key>
-     <string>Create</string>
-   </dict>
-   ```
-4. 重启进入 Windows 并安装 BootCamp
-5. 完成后恢复 updateSMBIOSMode 为 `Custom`
+如需修改 config.plist，请使用 ProperTree 或 OC Auxiliary Tools，并确认修改项与当前 EFI 版本相匹配。不要直接复制其他机型的配置片段。
 
 ---
 
 ## ❓ 常见问题
 
 <details>
-<summary><strong>Q: 如何关闭开机时的"咚"声？</strong></summary>
-<p>前往"系统设置" → "声音" → 取消勾选"启动时播放声音"</p>
+<summary><strong>触控板偶尔无响应怎么办？</strong></summary>
+
+项目原说明提及 ELAN1200 触控板存在偶发无响应情况。可尝试重新启动或睡眠后唤醒，并在反馈问题时提供系统版本、EFI 版本和复现步骤。
+
 </details>
 
 <details>
-<summary><strong>Q: 触控板偶尔无响应怎么办？</strong></summary>
-<p>这是 ELAN1200 驱动的已知问题，暂时可通过以下方法解决：</p>
-<ul>
-  <li>重启系统</li>
-  <li>进入睡眠模式后唤醒</li>
-</ul>
+<summary><strong>HDMI 外接显示器没有画面怎么办？</strong></summary>
+
+项目硬件说明注明核显 HDMI 输出存在限制。请先确认显示器、线材和转接器正常，再核对当前 EFI 的显示配置。不要直接套用其他机型的 framebuffer 参数。
+
 </details>
 
 <details>
-<summary><strong>Q: 如何更改默认启动系统？</strong></summary>
-<p>两种方法：</p>
-<ol>
-  <li>在 OpenCore 启动界面按 <code>Ctrl+Enter</code> 设置默认启动项</li>
-  <li>进入 macOS 后通过"系统设置" → "启动磁盘"设置</li>
-</ol>
+<summary><strong>启动黑屏或无法进入安装界面怎么办？</strong></summary>
+
+请检查 EFI 是否与 macOS 版本匹配、BIOS 设置是否正确，以及 ACPI、EDID 是否适用于本机。反馈时尽量附上启动日志、错误截图和 EFI 版本。
+
 </details>
 
 <details>
-<summary><strong>Q: 蓝牙设备无法连接？</strong></summary>
-<p>尝试以下解决方案：</p>
-<ul>
-  <li>检查蓝牙是否正常驱动</li>
-  <li>更新 新版本EFI</li>
-  <li>检查是否为设备问题</li>
-</ul>
+<summary><strong>如何更改默认启动系统？</strong></summary>
+
+可在 OpenCore 启动菜单中按 Ctrl + Enter 设置默认启动项，也可以在 macOS 的“系统设置 → 通用 → 启动磁盘”中选择启动系统。
+
 </details>
 
----
+<details>
+<summary><strong>升级 macOS 前需要做什么？</strong></summary>
 
-## ⚠️ 重要提示
+请先备份重要数据和 EFI，确认目标系统有对应 EFI，并查看最新 Release 与 Issues。不要在未经验证的情况下直接升级主力系统。
 
-1. **首次设置**  
-   在初始化界面跳过 Apple ID 登录，完成系统设置后再登录
+</details>
 
-2. **三码验证**  
-   序列号在 [Apple 官网](https://checkcoverage.apple.com/) 应显示"无效序列号"状态
+## ⚠️ 重要说明
 
-3. **安全登录**  
-   完成上述步骤后再登录您的 Apple ID，避免账户异常
+1. **硬件匹配：** 本项目针对指定 VivoBook 机型，其他机型请勿直接套用。
+2. **数据安全：** 安装、分区和升级前请备份重要数据。
+3. **个人信息：** SMBIOS 序列号、MLB、UUID 等信息应使用自己的配置，不要公开分享。
+4. **系统来源：** 请通过合法渠道获取 macOS 安装资源，并遵守 Apple 软件许可协议。
+5. **使用风险：** 黑苹果运行于非 Apple 官方硬件环境，可能存在功能缺失或系统更新后无法启动等问题。
 
-4. **系统更新**  
-   每次进行 macOS 系统更新前：
-   - 备份当前 EFI 分区
-   - 检查项目更新日志
-   - 等待社区确认兼容性
+## 🐛 反馈与贡献
 
----
+遇到问题或有改进建议，欢迎通过 GitHub 反馈：
 
-## 🤝 参与贡献
+- [提交 Issue / Bug Report](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/issues)
+- [查看 Pull Requests](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/pulls)
+- [查看全部 Releases](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases)
 
-### 核心团队
-
-| 角色       | 贡献者                     | 联系方式                |
-|------------|----------------------------|-------------------------|
-| 项目维护   | [极光呆呆脑](https://github.com/bilijp153) | 1551656605@qq.com      |
-| 测试验证   | [若涵](https://github.com/catlingyun)    | - |
-
-### 反馈渠道
-- [提交 Issue](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-Hackintosh/issues)
-- 发送邮件至: 1551656605@qq.com
-
----
+提交问题时建议附上：笔记本具体型号、硬件信息、macOS 版本、EFI / OpenCore 版本、问题复现步骤及错误截图或日志。
 
 ## 🙏 特别鸣谢
 
-- [OpenCore 官方指南](https://dortania.github.io/OpenCore-Install-Guide/) - 黑苹果安装的黄金标准
-- [Acidanthera](https://github.com/acidanthera) - 提供核心驱动开发
-- [laobamac](https://github.com/laobamac) - OCLP-Mod 开发者
-- [Dortania 社区](https://dortania.github.io) - 技术支持与知识库
-- [黑果小兵](https://blog.daliansky.net/) - 优质安装镜像资源
+- [OpenCore Install Guide](https://dortania.github.io/OpenCore-Install-Guide/) — 黑苹果安装指南
+- [Acidanthera](https://github.com/acidanthera) — 核心驱动与工具开发
+- [Dortania](https://dortania.github.io/) — 技术文档与社区资料
+- [SSDTTime](https://github.com/corpnewt/SSDTTime) — ACPI 工具
+- [MountEFI](https://github.com/corpnewt/MountEFI) — EFI 分区挂载工具
+- [ProperTree](https://github.com/corpnewt/ProperTree) — 配置文件编辑工具
+- [OC Auxiliary Tools](https://github.com/ic005k/OCAuxiliaryTools) — OpenCore 配置工具
+- [Brigadier](https://github.com/corpnewt/brigadier) — Boot Camp 支持文件工具
 
 ---
 
 <div align="center">
-  
-📜 **许可证**: [MIT](LICENSE)  
-© 2021-2025 极光呆呆脑 - 保留所有权利
 
-> **温馨提示**：本项目仅用于学习和研究目的，使用 macOS 请遵守苹果公司相关协议
+**如果这个项目对你有帮助，欢迎点亮 ⭐ Star 支持作者！**
+
+<a href="#-快速导航">⬆️ 返回顶部</a>
+
+<br><sub>Maintained by <a href="https://github.com/bilijp153">bilijp153</a> · License: MIT</sub>
 
 </div>
