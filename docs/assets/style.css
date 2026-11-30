@@ -172,3 +172,7 @@ td{color:var(--text)}
 .faq-item[hidden],.faq-category[hidden]{display:none!important}
 @media(max-width:1050px){.nav{flex-wrap:wrap;gap:8px 14px;padding:12px 0}.navlinks{order:3;flex-basis:100%;justify-content:flex-start;flex-wrap:wrap}.language-control{margin-left:auto!important}}
 @media(max-width:600px){.faq-page-hero{padding:24px;margin:22px 0}.faq-category>summary{padding:16px;gap:10px}.faq-category-count{font-size:11px}.navlinks{gap:8px 12px}}
+
+/* Correct the acknowledgement hero watermark */
+.about-hero:after{content:"THANK YOU"!important;right:28px;bottom:12px;font-size:clamp(42px,7vw,88px);letter-spacing:-.065em}
+@media(max-width:700px){.about-hero:after{font-size:clamp(28px,9vw,48px);right:16px;bottom:8px}}
