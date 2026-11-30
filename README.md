@@ -16,7 +16,7 @@
 &nbsp; · &nbsp;
 [<strong>完整安装与维护指南 ↗</strong>](https://bilijp153.github.io/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/guide.html)
 &nbsp; · &nbsp;
-[GitHub Releases](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases)
+[版本与更新记录](https://bilijp153.github.io/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases.html)
 
 [简体中文](./README.md) · [繁體中文](./README_繁體中文.md) · [English](./README_en.md)
 
@@ -68,8 +68,8 @@
 
 - **[项目网站](https://bilijp153.github.io/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/)**：项目介绍、设备展示、EFI 下载与兼容性速览。
 - **[完整安装指南](https://bilijp153.github.io/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/guide.html)**：BIOS、安装准备、ACPI / EDID、安装步骤、EFI 结构、双系统与故障排查。
-- **[Releases](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases)**：全部 EFI 版本与更新记录。
-- **[Issues](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/issues)**：问题反馈与交流。
+- **[版本与更新记录](https://bilijp153.github.io/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases.html)**：全部 EFI 版本与更新记录。
+- **[鸣谢与联系方式](https://bilijp153.github.io/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/about.html)**：项目团队、联系方式与特别鸣谢。\n- **[Issues](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/issues)**：问题反馈与交流。
 
 > 安装、分区和系统升级前务必备份重要数据与 EFI。请自行生成并保管 SMBIOS 信息。Hackintosh 并非 Apple 官方支持方案，请通过合法渠道获取 macOS 安装资源。
 
