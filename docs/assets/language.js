@@ -20,7 +20,7 @@
  function toTraditional(s){return Array.from(s).map(ch=>traditional[ch]||ch).join('')}
  function localizeChinese(value){
   const names=[
-   [/PROCESSOR/g,'处理器'],[/GRAPHICS/g,'图形处理器'],[/BOOTLOADER/g,'启动引导'],[/LATEST RELEASE/g,'最新版本'],
+   [/PROCESSOR/g,'处理器'],[/GRAPHICS/g,'图形处理器'],[/BOOTLOADER/g,'启动引导'],[/LATEST RELEASE/g,'最新版本'],[/LATEST/g,'最新'],[/DOCUMENTATION/g,'文档'],
    [/LEGACY/g,'旧版系统'],[/MONTEREY/g,'蒙特雷'],[/VENTURA/g,'文图拉'],[/SONOMA/g,'索诺玛'],[/SEQUOIA/g,'红杉'],[/TAHOE/g,'太浩'],
    [/Catalina/g,'卡特琳娜'],[/Big Sur/g,'大苏尔'],[/Monterey/g,'蒙特雷'],[/Ventura/g,'文图拉'],[/Sonoma/g,'索诺玛'],[/Sequoia/g,'红杉'],[/Tahoe/g,'太浩']
   ];
