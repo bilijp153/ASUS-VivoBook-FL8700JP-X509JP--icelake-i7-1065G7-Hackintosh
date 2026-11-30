@@ -18,13 +18,22 @@
  }};
  const traditional={'项目':'項目','首页':'首頁','下载':'下載','版本':'版本','更新':'更新','完整':'完整','指南':'指南','常见':'常見','问题':'問題','鸣谢':'鳴謝','联系':'聯繫','感谢':'感謝','参与':'參與','维护':'維護','测试':'測試','驱动':'驅動','开发':'開發','以及':'以及','持续':'持續','分享':'分享','技术':'技術','资料':'資料','开发者':'開發者','开源':'開源','社区':'社區','团队':'團隊','邮箱':'郵箱','反馈':'反饋','语言':'語言','选择':'選擇','网站':'網站','简体中文':'簡體中文','自动':'自動','全部':'全部','安装':'安裝','启动':'啟動','硬件':'硬體','功能':'功能','配置':'配置','维护':'維護','搜索':'搜尋','例如':'例如','黑屏':'黑屏','触控板':'觸控板','升级':'升級','点击':'點擊','展开':'展開','解答':'解答','版本记录':'版本紀錄','更新记录':'更新紀錄','记录':'紀錄','页面':'頁面','显示':'顯示','下载':'下載','不提供':'不提供','获取':'取得','设备':'設備','规格':'規格','设置':'設定','准备':'準備','步骤':'步驟','说明':'說明','建议':'建議','顺序':'順序','阅读':'閱讀','操作':'操作','备份':'備份','数据':'資料','问题':'問題','项目':'專案','首页':'首頁','联系':'聯繫','鸣谢':'鳴謝','与':'與','为':'為','带':'帶','到':'到','这':'這','里':'裡','各':'各','个':'個','后':'後','务':'務','发':'發','现':'現','过':'過','应':'應','统':'統','体':'體','内':'內','开':'開','关':'關','时':'時','间':'間','电':'電','脑':'腦','显':'顯','示':'示','问':'問','题':'題','区':'區','别':'別','数':'數','据':'據','优':'優','化':'化','换':'換','繁':'繁','简':'簡','语':'語','种':'種','选':'選','择':'擇','项':'項','目':'目','联':'聯','谢':'謝'};
  function toTraditional(s){return Array.from(s).map(ch=>traditional[ch]||ch).join('')}
+ function localizeChinese(value){
+  const names=[
+   [/PROCESSOR/g,'处理器'],[/GRAPHICS/g,'图形处理器'],[/BOOTLOADER/g,'启动引导'],[/LATEST RELEASE/g,'最新版本'],
+   [/LEGACY/g,'旧版系统'],[/MONTEREY/g,'蒙特雷'],[/VENTURA/g,'文图拉'],[/SONOMA/g,'索诺玛'],[/SEQUOIA/g,'红杉'],[/TAHOE/g,'太浩'],
+   [/Catalina/g,'卡特琳娜'],[/Big Sur/g,'大苏尔'],[/Monterey/g,'蒙特雷'],[/Ventura/g,'文图拉'],[/Sonoma/g,'索诺玛'],[/Sequoia/g,'红杉'],[/Tahoe/g,'太浩']
+  ];
+  for(const [pattern,label] of names)value=value.replace(pattern,label);
+  return value;
+ }
  function apply(lang){
   const dict=dictionaries[lang]||{};
   const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
   const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
   nodes.forEach(n=>{const raw=n.nodeValue,trim=raw.trim();if(!trim)return;let value=trim;
    if(lang==='en')value=dict[trim]||trim;
-   else if(lang==='zh-TW')value=toTraditional(trim);
+   else {value=localizeChinese(trim);if(lang==='zh-TW')value=toTraditional(value);}
    if(value!==trim)n.nodeValue=raw.replace(trim,value);
   });
   document.querySelectorAll('[placeholder]').forEach(el=>{const p=el.getAttribute('placeholder');if(lang==='en'&&dict[p])el.setAttribute('placeholder',dict[p]);else if(lang==='zh-TW')el.setAttribute('placeholder',toTraditional(p));});
