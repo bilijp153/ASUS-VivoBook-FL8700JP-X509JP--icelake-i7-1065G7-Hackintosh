@@ -1,4 +1,3 @@
-806c-8dbc93222f98" /><div align="center">
   <img src="./机型效果图/hackintosh-cn.png#gh-light-mode-only" width="180" alt="Hackintosh Logo">
   <img src="./机型效果图/hackintosh-cndark.png#gh-dark-mode-only" width="180" alt="Hackintosh Logo">
   <h1>让 Windows 笔记本完美运行 macOS</h1>
