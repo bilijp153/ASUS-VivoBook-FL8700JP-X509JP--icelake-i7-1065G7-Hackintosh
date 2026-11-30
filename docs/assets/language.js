@@ -4,7 +4,7 @@
  const dictionaries={
  'en':{
  '项目首页':'Home','EFI 下载':'EFI Download','版本与更新':'Changelog','完整指南':'Installation Guide','常见问题':'FAQ','鸣谢与联系':'Acknowledgements & Contact','GitHub':'GitHub',
- '鸣谢与联系.':'Acknowledgements & Contact.','感谢参与维护、测试、驱动开发，以及持续分享技术资料的开发者和开源社区。':'Thanks to the developers and open-source community for maintenance, testing, driver development, and sharing technical resources.',
+ '鸣谢与联系':'Acknowledgements & Contact','鸣谢与联系.':'Acknowledgements & Contact.','感谢参与维护、测试、驱动开发，以及持续分享技术资料的开发者和开源社区。':'Thanks to the developers and open-source community for maintenance, testing, driver development, and sharing technical resources.',
  '项目团队':'Project Team','项目维护':'Project Maintainer','测试验证':'Testing & Validation','联系方式与反馈':'Contact & Feedback','项目邮箱':'Project Email','技术交流与问题反馈':'Technical discussion and issue reports',
  '语言切换':'Language','选择网站语言':'Select language','自动':'Auto','简体中文':'简体中文','繁體中文':'繁體中文','English':'English',
  '版本与更新记录.':'Version History.','这里记录项目各版本的功能变化、兼容性调整与问题修复。页面只展示更新日志，不提供版本下载。':'A record of feature changes, compatibility updates, and fixes across project releases. This page contains changelog entries only; downloads are not provided.',
