@@ -80,3 +80,6 @@
 [![Star this project](https://img.shields.io/badge/STAR%20THIS%20PROJECT-181717?style=for-the-badge&logo=github)](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh)
 
 </div>
+
+
+- **[常见问题搜索](https://bilijp153.github.io/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/faq.html)**：按关键词查找安装与故障排查答案。
