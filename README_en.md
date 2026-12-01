@@ -52,7 +52,15 @@ An OpenCore EFI and macOS compatibility project built for the ASUS VivoBook.
 | Sequoia | [EFI-for-Serquoia.zip](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases/download/v2.7/EFI-for-Serquoia.zip) |
 | Tahoe 26 | [EFI-for-Tahoe.zip](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases/download/v2.7/EFI-for-Tahoe.zip) |
 
-## v2.7 Release Notes\n\n- Fixed low speaker volume.\n- Added AirDrop support via [ForbiddenItlwm](https://github.com/retropineaple/ForbiddenItlwm) (macOS 14.x–26.x only).\n- Improved the OpenCore picker icon for the Tahoe EFI.\n- Refined USB customization.\n- Updated OpenCore to 1.0.8.\n\n## Compatibility at a Glance
+## v2.7 Release Notes
+
+- Fixed low speaker volume.
+- Added AirDrop support via [ForbiddenItlwm](https://github.com/retropineaple/ForbiddenItlwm) (macOS 14.x–26.x only).
+- Improved the OpenCore picker icon for the Tahoe EFI.
+- Refined USB customization.
+- Updated OpenCore to 1.0.8.
+
+## Compatibility at a Glance
 
 | Component | Status | Notes |
 |:--|:--:|:--|
