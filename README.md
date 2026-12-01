@@ -52,7 +52,15 @@
 | Sequoia | [EFI-for-Serquoia.zip](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases/download/v2.7/EFI-for-Serquoia.zip) |
 | Tahoe 26 | [EFI-for-Tahoe.zip](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases/download/v2.7/EFI-for-Tahoe.zip) |
 
-## v2.7 更新内容\n\n- 修复扬声器音量偏小的问题。\n- 通过 [ForbiddenItlwm](https://github.com/retropineaple/ForbiddenItlwm) 支持 AirDrop，适用 macOS 14.x–26.x。\n- 优化 Tahoe 版本的 OpenCore 图标。\n- 优化 USB 定制。\n- OpenCore 升级至 1.0.8。\n\n## 兼容性速览
+## v2.7 更新内容
+
+- 修复扬声器音量偏小的问题。
+- 通过 [ForbiddenItlwm](https://github.com/retropineaple/ForbiddenItlwm) 支持 AirDrop，适用 macOS 14.x–26.x。
+- 优化 Tahoe 版本的 OpenCore 图标。
+- 优化 USB 定制。
+- OpenCore 升级至 1.0.8。
+
+## 兼容性速览
 
 | 组件 | 状态 | 备注 |
 |:--|:--:|:--|
@@ -69,7 +77,8 @@
 - **[项目网站](https://bilijp153.github.io/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/)**：项目介绍、设备展示、EFI 下载与兼容性速览。
 - **[完整安装指南](https://bilijp153.github.io/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/guide.html)**：BIOS、安装准备、ACPI / EDID、安装步骤、EFI 结构、双系统与故障排查。
 - **[版本与更新记录](https://bilijp153.github.io/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases.html)**：全部 EFI 版本与更新记录。
-- **[鸣谢与联系方式](https://bilijp153.github.io/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/about.html)**：项目团队、联系方式与特别鸣谢。\n- **[Issues](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/issues)**：问题反馈与交流。
+- **[鸣谢与联系方式](https://bilijp153.github.io/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/about.html)**：项目团队、联系方式与特别鸣谢。
+- **[Issues](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/issues)**：问题反馈与交流。
 
 > 安装、分区和系统升级前务必备份重要数据与 EFI。请自行生成并保管 SMBIOS 信息。Hackintosh 并非 Apple 官方支持方案，请通过合法渠道获取 macOS 安装资源。
 
