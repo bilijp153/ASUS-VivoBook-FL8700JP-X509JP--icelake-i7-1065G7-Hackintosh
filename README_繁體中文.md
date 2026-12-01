@@ -37,7 +37,7 @@
 | 內顯 | Intel Iris Plus Graphics G7 |
 | 獨顯 | NVIDIA GeForce MX330 |
 | 音訊 | Realtek ALC256 |
-| Wi-Fi | Intel Wireless-AC 9461 |
+| Wi-Fi | Intel Wireless AX200 |
 | Bluetooth | Intel Bluetooth |
 | 觸控板 | ELAN1200 |
 | Bootloader | OpenCore 1.0.8 |
@@ -59,7 +59,7 @@
 | Intel Iris Plus G7 | 部分可用 | HDMI 輸出存在限制 |
 | NVIDIA MX330 | 不支援 | 已在設定中停用 |
 | Realtek ALC256 | 可用 | 以實際輸入與輸出測試為準 |
-| Intel Wi-Fi 9461 | 部分可用 | macOS 14.x–26.x 可透過 ForbiddenItlwm 使用 AirDrop |
+| Intel Wi-Fi AX200 | 部分可用 | macOS 14.x–26.x 可透過 ForbiddenItlwm 使用 AirDrop |
 | Intel Bluetooth | 可用 | 以實際連線情況為準 |
 | ELAN1200 | 已知問題 | 偶爾無回應 |
 | USB-C | 部分可用 | 不支援視訊輸出 |
