@@ -52,7 +52,15 @@
 | Sequoia | [EFI-for-Serquoia.zip](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases/download/v2.7/EFI-for-Serquoia.zip) |
 | Tahoe 26 | [EFI-for-Tahoe.zip](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases/download/v2.7/EFI-for-Tahoe.zip) |
 
-## v2.7 更新內容\n\n- 修復喇叭音量偏小的問題。\n- 透過 [ForbiddenItlwm](https://github.com/retropineaple/ForbiddenItlwm) 支援 AirDrop，僅適用 macOS 14.x–26.x。\n- 優化 Tahoe 版本的 OpenCore 圖示。\n- 優化 USB 定制。\n- OpenCore 升級至 1.0.8。\n\n## 相容性速覽
+## v2.7 更新內容
+
+- 修復喇叭音量偏小的問題。
+- 透過 [ForbiddenItlwm](https://github.com/retropineaple/ForbiddenItlwm) 支援 AirDrop，僅適用 macOS 14.x–26.x。
+- 優化 Tahoe 版本的 OpenCore 圖示。
+- 優化 USB 定制。
+- OpenCore 升級至 1.0.8。
+
+## 相容性速覽
 
 | 元件 | 狀態 | 備註 |
 |:--|:--:|:--|
