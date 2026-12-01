@@ -19,7 +19,17 @@
 <li><strong>检查配置：</strong>打开 <code>EFI/OC/config.plist</code>，在 <code>ACPI → Add</code> 中确认 <code>SSDT-FACP.aml</code> 对应条目仍然存在且启用；不要重复添加条目。</li>
 <li><strong>验证启动：</strong>保存 EFI 后先从 U 盘 EFI 启动测试。确认系统能正常启动后，再考虑迁移到硬盘 EFI；若无法启动，恢复之前备份的原文件。</li>
 </ol>
-<div class="callout"><strong>注意：</strong>只替换本机通过 SSDTTime 提取的 FACP 文件。替换前务必备份原来的 <code>SSDT-FACP.aml</code>，不要删除其他 ACPI 文件，也不要直接覆盖唯一可用的 EFI。</div><h3>EDID</h3><p>不同屏幕面板可能存在差异。读取本机 EDID 后再检查显示配置；不要将其他面板的 EDID 数据直接写入本机配置。</p></section>
+<div class="callout"><strong>注意：</strong>只替换本机通过 SSDTTime 提取的 FACP 文件。替换前务必备份原来的 <code>SSDT-FACP.aml</code>，不要删除其他 ACPI 文件，也不要直接覆盖唯一可用的 EFI。</div><h3>EDID：写入本机显示器 EDID</h3>
+<p>请先提取<strong>当前这台笔记本内置屏幕</strong>的完整 EDID 数值。不同屏幕面板的 EDID 可能不同，务必使用本机提取的数据，不要照搬其他设备或网上提供的 EDID。</p>
+<ol class="edid-steps">
+<li><strong>提取 EDID：</strong>使用你采用的 EDID 读取工具，从本机内置屏幕读取完整 EDID 数据，并复制十六进制数值。请保留完整数据，不要漏掉开头或结尾。</li>
+<li><strong>打开配置文件：</strong>使用 ProperTree 或 OC Auxiliary Tools 打开当前 EFI 中的 <code>EFI/OC/config.plist</code>。</li>
+<li><strong>定位 DeviceProperties：</strong>进入 <code>DeviceProperties</code> → <code>Add</code>，找到或新建设备路径 <code>PciRoot(0x0)/Pci(0x2,0x0)</code>。</li>
+<li><strong>新建属性：</strong>在该设备路径下新建键值 <code>AAPL00,override-no-connect</code>。</li>
+<li><strong>设置数据类型：</strong>将该键值的类型设置为 <code>Data</code>（数据），然后把刚才从本机提取的完整 EDID 十六进制数值粘贴进去。不要把它设置为 String（字符串），也不要把数值当作普通文字输入。</li>
+<li><strong>保存并验证：</strong>保存 <code>config.plist</code>，使用 ProperTree 或 OC Auxiliary Tools 检查结构与数据类型无误后，先从 U 盘 EFI 启动测试显示效果。若出现黑屏或显示异常，恢复修改前备份的配置。</li>
+</ol>
+<div class="callout"><strong>配置位置示意：</strong><code>DeviceProperties → Add → PciRoot(0x0)/Pci(0x2,0x0) → AAPL00,override-no-connect</code><br><strong>类型：</strong><code>Data</code>（数据）<br><strong>数值：</strong>填写本机提取的完整 EDID 十六进制数据。修改前请备份原始 <code>config.plist</code>。</div></section>
 <section id="postinstall"><div class="kicker">07 / POST INSTALL</div><h2>安装后配置</h2><ul><li>先使用 U 盘 EFI 验证系统启动与基本功能。</li><li>使用 MountEFI 挂载系统磁盘 EFI 分区。</li><li>复制已验证可用的 EFI，覆盖前先备份原目录。</li><li>使用 ProperTree 或 OC Auxiliary Tools 检查 config.plist。</li><li>在 PlatformInfo 中配置个人 SMBIOS，不要公开设备身份信息。</li><li>分别测试音频、无线、蓝牙、触控板、睡眠唤醒与外接显示。</li></ul></section>
 <section id="structure"><div class="kicker">08 / FILE STRUCTURE</div><h2>EFI 目录结构</h2><pre>EFI/
 ├── BOOT/
@@ -89,7 +99,7 @@
  ['下载对应 EFI','从项目首页下载与目标 macOS 版本对应的 EFI 压缩包，保留原始压缩包，不要直接在唯一副本上修改。',['确认设备型号为 FL8700JP / X509JP。','按 macOS 版本选择 EFI 包。','保留下载原件，另复制一份用于修改。'],'index.html#downloads','前往 EFI 下载中心'],
  ['备份数据与配置','安装和分区操作可能影响磁盘数据。开始前先建立可恢复的备份。',['备份个人重要文件。','备份当前可启动 EFI 文件夹。','拍照记录 BIOS 原始设置。'],null,null],
  ['检查并替换 FACP','使用 SSDTTime 提取本机 FACP.aml，并按指定名称替换 EFI 中的 ACPI 文件。',['运行 SSDTTime，提取本机的 FACP.aml。','将 FACP.aml 重命名为 SSDT-FACP.aml。','备份 EFI/OC/ACPI 中原有的 SSDT-FACP.aml。','将新文件复制到 EFI/OC/ACPI 并替换同名文件。','检查 config.plist → ACPI → Add 中对应条目存在且启用。','先用 U 盘 EFI 测试启动，失败时恢复备份。'],'https://github.com/corpnewt/SSDTTime','查看 SSDTTime'],
- ['确认屏幕 EDID','不同屏幕面板可能存在差异，显示参数应以本机面板为准。',['读取本机屏幕 EDID。','核对显示配置与实际面板。','不要直接复制其他屏幕的 EDID。'],null,null],
+ ['提取并写入本机 EDID','读取本机内置屏幕的完整 EDID，并将其作为 Data 写入 DeviceProperties。',['提取本机内置屏幕的完整 EDID 十六进制数值。','打开 EFI/OC/config.plist，进入 DeviceProperties → Add。','定位或新建 PciRoot(0x0)/Pci(0x2,0x0)。','新建 AAPL00,override-no-connect，类型选择 Data。','粘贴本机完整 EDID 数值，保存配置。','先用 U 盘 EFI 测试；显示异常时恢复备份。'],null,null],
  ['制作 macOS 安装 U 盘','准备 macOS 安装介质，并将对应 EFI 放入 U 盘 EFI 分区。',['确认安装介质制作完成。','挂载 U 盘 EFI 分区。','复制本机对应 EFI 并检查目录结构。'],null,null],
  ['从 USB 启动安装','通过 BIOS 启动菜单选择 U 盘，进入 OpenCore 后选择 macOS 安装项。',['确认 BIOS 设置已核对。','在启动菜单选择 U 盘。','进入 OpenCore 后选择安装器。'],null,null],
  ['验证并迁移 EFI','系统安装完成后，先用 U 盘 EFI 验证启动，再迁移到系统磁盘。',['先用 U 盘 EFI 进入新系统。','测试基本功能与重启。','备份硬盘原 EFI 后再复制新 EFI。'], 'https://github.com/corpnewt/MountEFI','查看 MountEFI'],
