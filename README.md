@@ -8,8 +8,8 @@
 
 一套面向 ASUS VivoBook 的 OpenCore EFI 与 macOS 适配项目。
 
-[![EFI Release](https://img.shields.io/badge/EFI-v2.6.1-2563eb?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases)
-[![OpenCore](https://img.shields.io/badge/OpenCore-1.0.5-6366f1?style=for-the-badge)](https://github.com/acidanthera/OpenCorePkg)
+[![EFI Release](https://img.shields.io/badge/EFI-v2.7-2563eb?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases)
+[![OpenCore](https://img.shields.io/badge/OpenCore-1.0.8-6366f1?style=for-the-badge)](https://github.com/acidanthera/OpenCorePkg)
 [![macOS](https://img.shields.io/badge/macOS-Tahoe%2026-7c3aed?style=for-the-badge&logo=apple&logoColor=white)](https://www.apple.com/macos/)
 
 [<strong>项目网站 / 下载中心 ↗</strong>](https://bilijp153.github.io/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/)
@@ -40,26 +40,26 @@
 | Wi-Fi | Intel Wireless-AC 9461 |
 | Bluetooth | Intel Bluetooth |
 | 触控板 | ELAN1200 |
-| Bootloader | OpenCore 1.0.5 |
+| Bootloader | OpenCore 1.0.8 |
 
 ## EFI 下载
 
 | macOS | EFI 包 |
 |:--|:--|
-| Catalina / Big Sur | [EFI-for-Catalina-BigSur.zip](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases/download/v2.6.1/EFI-for-Catalina-BigSur.zip) |
-| Monterey | [EFI-for-Monterey.zip](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases/download/v2.6.1/EFI-for-Monterey.zip) |
-| Ventura / Sonoma | [EFI-for-Ventura-Sonoma.zip](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases/download/v2.6.1/EFI-for-Ventura-Sonoma.zip) |
-| Sequoia | [EFI-for-Serquoia.zip](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases/download/v2.6.1/EFI-for-Serquoia.zip) |
-| Tahoe 26 | [EFI-for-Tahoe.zip](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases/download/v2.6.1/EFI-for-Tahoe.zip) |
+| Catalina / Big Sur | [EFI-for-Catalina-BigSur.zip](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases/download/v2.7/EFI-for-Catalina-BigSur.zip) |
+| Monterey | [EFI-for-Monterey.zip](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases/download/v2.7/EFI-for-Monterey.zip) |
+| Ventura / Sonoma | [EFI-for-Ventura-Sonoma.zip](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases/download/v2.7/EFI-for-Ventura-Sonoma.zip) |
+| Sequoia | [EFI-for-Serquoia.zip](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases/download/v2.7/EFI-for-Serquoia.zip) |
+| Tahoe 26 | [EFI-for-Tahoe.zip](https://github.com/bilijp153/ASUS-VivoBook-FL8700JP-X509JP--icelake-i7-1065G7-Hackintosh/releases/download/v2.7/EFI-for-Tahoe.zip) |
 
-## 兼容性速览
+## v2.7 更新内容\n\n- 修复扬声器音量偏小的问题。\n- 通过 [ForbiddenItlwm](https://github.com/retropineaple/ForbiddenItlwm) 支持 AirDrop，适用 macOS 14.x–26.x。\n- 优化 Tahoe 版本的 OpenCore 图标。\n- 优化 USB 定制。\n- OpenCore 升级至 1.0.8。\n\n## 兼容性速览
 
 | 组件 | 状态 | 备注 |
 |:--|:--:|:--|
 | Intel Iris Plus G7 | 部分可用 | HDMI 输出存在限制 |
 | NVIDIA MX330 | 不支持 | 配置中屏蔽 |
 | Realtek ALC256 | 可用 | 以实际输入输出测试为准 |
-| Intel Wi-Fi 9461 | 部分可用 | 隔空投送不可用 |
+| Intel Wi-Fi 9461 | 部分可用 | macOS 14.x–26.x 可通过 ForbiddenItlwm 使用 AirDrop |
 | Intel Bluetooth | 可用 | 以实际连接情况为准 |
 | ELAN1200 | 已知问题 | 偶发无响应 |
 | USB-C | 部分可用 | 不支持视频输出 |
