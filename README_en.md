@@ -37,7 +37,7 @@ An OpenCore EFI and macOS compatibility project built for the ASUS VivoBook.
 | iGPU | Intel Iris Plus Graphics G7 |
 | dGPU | NVIDIA GeForce MX330 |
 | Audio | Realtek ALC256 |
-| Wi-Fi | Intel Wireless-AC 9461 |
+| Wi-Fi | Intel Wireless AX200 |
 | Bluetooth | Intel Bluetooth |
 | Trackpad | ELAN1200 |
 | Bootloader | OpenCore 1.0.8 |
@@ -59,7 +59,7 @@ An OpenCore EFI and macOS compatibility project built for the ASUS VivoBook.
 | Intel Iris Plus G7 | Partially working | HDMI output is limited |
 | NVIDIA MX330 | Not supported | Disabled in the configuration |
 | Realtek ALC256 | Working | Verify actual audio input and output |
-| Intel Wi-Fi 9461 | Partially working | AirDrop supported via ForbiddenItlwm on macOS 14.x–26.x |
+| Intel Wi-Fi AX200 | Partially working | AirDrop supported via ForbiddenItlwm on macOS 14.x–26.x |
 | Intel Bluetooth | Working | Depends on actual connection testing |
 | ELAN1200 | Known issue | May occasionally become unresponsive |
 | USB-C | Partially working | Video output is not supported |
